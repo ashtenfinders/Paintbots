@@ -1,0 +1,1 @@
+#include "ExternalBoardSquare.h"

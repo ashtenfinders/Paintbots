@@ -125,9 +125,13 @@
   <ItemGroup>
     <ClCompile Include="BoardSquare.cpp" />
     <ClCompile Include="coms3270P2.cpp" />
+    <ClCompile Include="ExternalBoardSquare.cpp" />
+    <ClCompile Include="InternalBoardSquare.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BoardSquare.h" />
+    <ClInclude Include="ExternalBoardSquare.h" />
+    <ClInclude Include="InternalBoardSquare.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
