@@ -5,6 +5,7 @@
 //Reading and writing data to a string
 #include<sstream>
 #include<iostream>
+#include<cctype>
 using namespace std;
 
 
@@ -29,6 +30,57 @@ Config::Config(string& filePath)
 	parseFile(filePath);
 }
 
+bool Config::checkWhiteSpaceEquals(string& line)
+{
+	int i = 0;
+	while (isspace(line[i]) && i < line.length())
+	{
+		i++;
+	}
+	
+	int j = line.length();
+	while (j > i && isspace(line[j - 1]))
+	{
+		j--;
+	}
+	
+	//Check if the equals sign has one whitespace character on both sides of it
+	if (i == 1 && line.length() - j == 1)
+	{
+		return true;
+	}
+	return false;
+	
+}
+
+string Config::trim(string& line)
+{
+	int i = 0; 
+	while (isspace(line[i]) && i < line.length())
+	{
+		i++;
+	}
+	cout << "Whitespace" << i;
+	int j = line.length();
+	while (j > i && isspace(line[j - 1]))
+	{
+		j--;
+	}
+	cout << "Whitespace" << line.length()-j;
+	return line.substr(i, j - i);
+}
+
+string Config::toLowerCase(string& line)
+{
+	string newLine;
+	for (int i = 0; i < line.length(); i++)
+	{
+		newLine.append(1, tolower(line[i]));
+	}
+	return newLine;
+}
+
+
 void Config::parseFile(string& filePath)
 {
 	
@@ -44,9 +96,41 @@ void Config::parseFile(string& filePath)
 	string line;
 	while (getline(inputFile, line))
 	{
-		//Prints the line + new line
-		cout << line << endl;
+		line = trim(line);
+		line = toLowerCase(line);
+		cout << line <<line.length() << endl;
+
+		//Line was blank or all white space or was a comment
+		if (line.length() == 0 || line[0] == '#')
+		{
+			continue;
+		}
+
+		//Find the = sign to split keys and values
+		int equalPosition = line.find('=');
+		string equalsCheck = line.substr(equalPosition - 1, 3);
+		if (!checkWhiteSpaceEquals(equalsCheck))
+		{
+			//Do something
+		}
+		string key = line.substr(0, equalPosition);
+		//Need to account for the spaces infront and behind the = sign
+
+		//string value;
+
+		
+		
+
+		
+
+		
+
+
+		
+		
 	}
+
+
 
 	inputFile.close();
 
