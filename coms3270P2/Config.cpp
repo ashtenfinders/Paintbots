@@ -20,8 +20,6 @@ Config::Config()
 	fogLowerBound = 5;
 	fogUpperBound = 10;
 	longRangeLimit = 30;
-
-
 }
 
 //Note string& is a reference!!
@@ -30,7 +28,28 @@ Config::Config(string& filePath)
 	parseFile(filePath);
 }
 
-bool Config::checkWhiteSpaceEquals(string& line)
+bool Config::checkValue(string& line)
+{
+
+	int i = 0;
+	while (isspace(line[i]) && i < line.length())
+	{
+		i++;
+	}
+
+	int j = line.length();
+	while (j > i && isspace(line[j - 1]))
+	{
+		j--;
+	}
+	line = line.substr(i, j - i);
+	if (i > 1)
+	{
+		return false;
+	}
+	return true;
+}
+bool Config::checkKey(string& line)
 {
 	int i = 0;
 	while (isspace(line[i]) && i < line.length())
@@ -43,7 +62,15 @@ bool Config::checkWhiteSpaceEquals(string& line)
 	{
 		j--;
 	}
-	
+	line = line.substr(i, j - i);
+	if (line.length() - j > 1)
+	{
+		
+		return false;
+	}
+	return true;
+
+
 	//Check if the equals sign has one whitespace character on both sides of it
 	if (i == 1 && line.length() - j == 1)
 	{
@@ -108,27 +135,79 @@ void Config::parseFile(string& filePath)
 
 		//Find the = sign to split keys and values
 		int equalPosition = line.find('=');
-		string equalsCheck = line.substr(equalPosition - 1, 3);
-		if (!checkWhiteSpaceEquals(equalsCheck))
+		
+		string key = line.substr(0, equalPosition);
+		string value = line.substr(equalPosition + 1, line.length() - equalPosition);
+		//Means that more than one space is between the key or value and the = sign, bad config
+		if (!checkKey(key) || !checkValue(value))
+		{
+			//Do something
+			cout << "Bad";
+		}
+		int intVal;
+		try
+		{
+			intVal = stoi(value);
+		}
+		catch (const invalid_argument& e)
 		{
 			//Do something
 		}
-		string key = line.substr(0, equalPosition);
-		//Need to account for the spaces infront and behind the = sign
-
-		//string value;
-
-		
-		
-
-		
-
-		
+		catch (const out_of_range& e)
+		{
+			//Do something
+		}
 
 
-		
+		if (key == "hit_duration")
+		{
+			
+			hitDuration = intVal;
+		}
+		else if (key == "paintblob_limit")
+		{
+			paintBlobLimit = intVal;
+		}
+		else if (key == "rock_lower_bound")
+		{
+			rockLowerBound = intVal;
+		}
+		else if (key == "rock_upper_bound")
+		{
+			rockUpperBound = intVal;
+		}
+		else if (key == "fog_lower_bound")
+		{
+			fogLowerBound = intVal;
+		}
+		else if (key == "fog_upper_bound")
+		{
+			fogUpperBound = intVal;
+		}
+		else if (key == "long_range_limit")
+		{
+			longRangeLimit = intVal;
+		}
+		else
+		{
+			//Unknown key
+		}
 		
 	}
+	//Validation 
+	if (rockLowerBound < 0 || rockUpperBound < rockLowerBound)
+	{
+		throw runtime_error("Improper rock bounds.")
+	}
+	if (fogLowerBound < 0 || fogUpperBound < fogLowerBound)
+	{
+		throw runtime_error("Improper fog bounds.");
+	}
+	if (hitDuration < 0 || paintBlobLimit < 0 || longRangeLimit < 0)
+	{
+		throw runtime_error("Negative config values.");
+	}
+
 
 
 

@@ -18,7 +18,8 @@ private:
 	void parseFile(string& filePath);
 	string trim(string& line);
 	string toLowerCase(string& line);
-	bool checkWhiteSpaceEquals(string& line);
+	bool checkKey(string& line);
+	bool checkValue(string& line);
 
 
 
