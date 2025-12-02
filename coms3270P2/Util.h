@@ -1,15 +1,16 @@
 #pragma once
-class Util
+
+//Note I removed the Util class that this enum used to be inside of!
+enum Color
 {
-private:
-	enum Color
-	{
-		Red, 
-		White, 
-		Blue, 
-		None
-	};
+	Red, 
+	White, 
+	Blue, 
+	None
 };
+
+//Adding a location to a direction operator overload!
+
 //Members are public by default in a struct!
 struct Location
 {
@@ -30,6 +31,8 @@ struct Location
 	bool operator==(const Location&) const;
 	bool operator!=(const Location&) const;
 };
+Location operator+(const Location&, const Direction&);
+
 
 struct Direction
 {

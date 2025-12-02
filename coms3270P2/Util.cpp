@@ -10,6 +10,11 @@ const Direction Direction::West(0, -1);
 //Right
 const Direction Direction::East(0, 1);
 
+Location operator+(const Location& rhs, const Direction& lhs)
+{
+	return Location(rhs.row + lhs.dRow, rhs.col + lhs.dCol);
+}
+
 
 Direction::Direction(int dRow, int dCol)
 {
@@ -138,9 +143,4 @@ bool Location::operator!=(const Location& location) const
 	//Use the operator == method!
 	return !(this->operator==(location));
 }
-
-
-
-
-
 
