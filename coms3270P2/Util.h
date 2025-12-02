@@ -49,13 +49,12 @@ private:
 		Direction(const Direction&);
 		Direction(int, int);
 
-		Direction RotateLeft() const; // Return the direction that is the direction to the left.Left of North is West.
-
-		Direction RotateRight() const; // Return the Direction that is the direction to the right.Right of North is East.
-
-		Direction Rotate180() const; // Return the Direction that is the direction opposite.Opposite of North is South.
-
-
+		// Return the direction that is the direction to the left. Left of North is West.
+		Direction RotateLeft() const; 
+		// Return the Direction that is the direction to the right. Right of North is East.
+		Direction RotateRight() const; 
+		// Return the Direction that is the direction opposite.Opposite of North is South.
+		Direction Rotate180() const; 
 
 
 

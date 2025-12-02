@@ -197,7 +197,7 @@ void Config::parseFile(string& filePath)
 	//Validation 
 	if (rockLowerBound < 0 || rockUpperBound < rockLowerBound)
 	{
-		throw runtime_error("Improper rock bounds.")
+		throw runtime_error("Improper rock bounds.");
 	}
 	if (fogLowerBound < 0 || fogUpperBound < fogLowerBound)
 	{
