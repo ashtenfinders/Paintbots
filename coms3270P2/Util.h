@@ -9,7 +9,7 @@ enum Color
 	None
 };
 
-//Adding a location to a direction operator overload!
+
 
 //Members are public by default in a struct!
 struct Location
@@ -31,8 +31,6 @@ struct Location
 	bool operator==(const Location&) const;
 	bool operator!=(const Location&) const;
 };
-Location operator+(const Location&, const Direction&);
-
 
 struct Direction
 {
@@ -59,8 +57,7 @@ struct Direction
 	Direction RotateRight() const;
 	// Return the Direction that is the direction opposite.Opposite of North is South.
 	Direction Rotate180() const;
-
-
-
 };
+//Adding a location to a direction operator overload!
+Location operator+(const Location&, const Direction&);
 
