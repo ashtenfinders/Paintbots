@@ -125,10 +125,12 @@
   <ItemGroup>
     <ClCompile Include="Config.cpp" />
     <ClCompile Include="ConfigTest.cpp" />
+    <ClCompile Include="Content.cpp" />
     <ClCompile Include="Util.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Config.h" />
+    <ClInclude Include="Content.h" />
     <ClInclude Include="Util.h" />
   </ItemGroup>
   <ItemGroup>
