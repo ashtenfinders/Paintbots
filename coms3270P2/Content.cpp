@@ -19,6 +19,10 @@ void SquareColorContent::setColor(Color color)
 const SquareColorContent& SquareColorContent::operator=(const SquareColorContent& squareColorContent) 
 {  
     
+	if (this == &squareColorContent)
+	{
+		return *this;
+	}
 	color = squareColorContent.getColor();  
 	//Dereferencing this* gives us an object reference, this is same for any pointers to custom types
     return *this;  

@@ -1,10 +1,10 @@
 #include "Square.h"
 
 //Initialize the static instances
-NotPresent NotPresentInstance{};
-RockContent RockInstance{};
-FogContent FogInstance{};
-WallContent WallInstance{};
+NotPresent Square::NotPresentInstance{};
+RockContent Square::RockInstance{};
+FogContent Square::FogInstance{};
+WallContent Square::WallInstance{};
 
 
 Square::Square()
@@ -18,23 +18,41 @@ Square::Square()
 
 //Explicity call the base constructor, note that the derived classes default constructor is always called when constructing 
 //derived objects so this is not nescessary
-//ObscuredSquare::ObscuredSquare() : Square()
-//{
-
-//}
-
-
-AgentSquare::AgentSquare(Color squareColor, bool rockPresent, bool fogPresent, bool robotPresent, Color robotColor)
+ObscuredSquare::ObscuredSquare() : Square()
 {
 
 }
+
+//Maybe come back to this?
+AgentSquare::AgentSquare(Color squareColor, bool rockPresent, bool fogPresent, bool robotPresent, Color robotColor)
+{
+    //This copies contents from rhs to lhs
+    agentSquareColor = SquareColorContent(squareColor);
+    SquareColor = &agentSquareColor;
+
+
+    if (rockPresent)
+    {
+        Rock = &RockInstance;
+    }
+    if (fogPresent)
+    {
+        Fog = &FogInstance;
+    }
+}
 AgentSquare::AgentSquare(InternalSquare s)
 {
-
+    
 }
 
 void AgentSquare::convert(InternalSquare& s)
 {
+    
+}
+
+InternalSquare::InternalSquare()
+{
+    AgentSquare agentSquare(*this);
 
 }
 

@@ -44,7 +44,7 @@ public:
 };
 
 //Internal square is used in game execution. Additional member variables and methods can be added to this class to support game execution
-//
+
 class InternalSquare : public Square
 {
 private:
