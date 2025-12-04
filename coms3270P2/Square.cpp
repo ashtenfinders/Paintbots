@@ -23,7 +23,9 @@ ObscuredSquare::ObscuredSquare() : Square()
 
 }
 
-//Maybe come back to this?
+//Note my current solution is to: Create a new robot content each time an agentsquare is created
+//This may or may not be the solution I want,
+//Since I am creating objects on the heap here, I need to implement a destructor for AgentSquare
 AgentSquare::AgentSquare(Color squareColor, bool rockPresent, bool fogPresent, bool robotPresent, Color robotColor)
 {
     //This copies contents from rhs to lhs
@@ -39,6 +41,7 @@ AgentSquare::AgentSquare(Color squareColor, bool rockPresent, bool fogPresent, b
     {
         Fog = &FogInstance;
     }
+
 }
 AgentSquare::AgentSquare(InternalSquare s)
 {
