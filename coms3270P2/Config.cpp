@@ -87,13 +87,13 @@ string Config::trim(string& line)
 	{
 		i++;
 	}
-	cout << "Whitespace" << i;
+	
 	int j = line.length();
 	while (j > i && isspace(line[j - 1]))
 	{
 		j--;
 	}
-	cout << "Whitespace" << line.length()-j;
+	
 	return line.substr(i, j - i);
 }
 
@@ -125,7 +125,7 @@ void Config::parseFile(string& filePath)
 	{
 		line = trim(line);
 		line = toLowerCase(line);
-		cout << line <<line.length() << endl;
+		
 
 		//Line was blank or all white space or was a comment
 		if (line.length() == 0 || line[0] == '#')
@@ -197,7 +197,7 @@ void Config::parseFile(string& filePath)
 	//Validation 
 	if (rockLowerBound < 0 || rockUpperBound < rockLowerBound)
 	{
-		throw runtime_error("Improper rock bounds.")
+		throw runtime_error("Improper rock bounds.");
 	}
 	if (fogLowerBound < 0 || fogUpperBound < fogLowerBound)
 	{
