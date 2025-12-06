@@ -38,9 +38,10 @@ private:
 	SquareColorContent agentSquareColor = SquareColorContent(None);
 public:
 	AgentSquare(Color, bool, bool, bool, Color);
-	AgentSquare(InternalSquare);
+	AgentSquare(InternalSquare); 
 	//Converting an internal square to an agentsquare
 	void convert(InternalSquare&);
+
 };
 
 //Internal square is used in game execution. Additional member variables and methods can be added to this class to support game execution

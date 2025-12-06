@@ -42,7 +42,15 @@ AgentSquare::AgentSquare(Color squareColor, bool rockPresent, bool fogPresent, b
         Fog = &FogInstance;
     }
 
+    //This might not be needed!
+    if (robotPresent)
+    {
+        RobotContent* robotContent = new RobotContent(robotColor, Direction(), robotColor);
+        //Upcasting is automatic!
+        Robot = robotContent;
+    }
 }
+
 AgentSquare::AgentSquare(InternalSquare s)
 {
     
