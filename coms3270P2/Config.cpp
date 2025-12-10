@@ -25,7 +25,14 @@ Config::Config()
 //Note string& is a reference!!
 Config::Config(string& filePath)
 {
-	parseFile(filePath);
+	try {
+		parseFile(filePath);
+	}
+	catch (const FileNotFoundError& e)
+	{
+		throw e;
+	}
+	
 }
 
 bool Config::checkValue(string& line)
@@ -118,7 +125,7 @@ void Config::parseFile(string& filePath)
 	if (!inputFile.is_open())
 	{
 		//Handle error
-		throw runtime_error("File Not Found At: " + filePath);
+		throw FileNotFoundError("File Not Found At: " + filePath);
 	}
 	string line;
 	while (getline(inputFile, line))
@@ -141,21 +148,21 @@ void Config::parseFile(string& filePath)
 		//Means that more than one space is between the key or value and the = sign, bad config
 		if (!checkKey(key) || !checkValue(value))
 		{
-			//Do something
-			cout << "Bad";
+			throw BadConfigFormatError("Invalid key/value pair format: " + line);
 		}
 		int intVal;
 		try
 		{
+			//Int to string
 			intVal = stoi(value);
 		}
 		catch (const invalid_argument& e)
 		{
-			//Do something
+			throw InvalidConfigValueError("");
 		}
 		catch (const out_of_range& e)
 		{
-			//Do something
+			throw InvalidConfigValueError("");
 		}
 
 
@@ -197,19 +204,16 @@ void Config::parseFile(string& filePath)
 	//Validation 
 	if (rockLowerBound < 0 || rockUpperBound < rockLowerBound)
 	{
-		throw runtime_error("Improper rock bounds.");
+		throw InvalidConfigValueError("Improper rock bounds.");
 	}
 	if (fogLowerBound < 0 || fogUpperBound < fogLowerBound)
 	{
-		throw runtime_error("Improper fog bounds.");
+		throw InvalidConfigValueError("Improper fog bounds.");
 	}
 	if (hitDuration < 0 || paintBlobLimit < 0 || longRangeLimit < 0)
 	{
-		throw runtime_error("Negative config values.");
+		throw InvalidConfigValueError("Negative config values.");
 	}
-
-
-
 
 	inputFile.close();
 

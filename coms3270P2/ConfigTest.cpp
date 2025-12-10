@@ -27,19 +27,60 @@ bool DefaultConstructorCheck()
 	return false;
 }
 
+
 bool CheckFileName(string& fileName)
 {
-	cout << "Checking bad file name";
+	cout << "Checking bad file name: ";
 	try {
 		Config config(fileName);
 	}
-	catch (const runtime_error& e)
+	catch (const FileNotFoundError& e)
 	{
-		
+		cout << "FAIL" << endl;
+		cout << '\t' << e.what() << endl;
+		return false;
+	}
+	cout << "PASS" << endl;
+	return true;
+}
+
+bool CheckingValidConfigFileAllParams()
+{
+	cout << "Checking valid config file: ";
+
+	try
+	{
+		string fileName = "validAllParams.txt";
+		Config config(fileName);
+
+		if (config.getHitDuration() ==28 && config.getPaintBlobLimit() == 30 && config.getRockLowerBound() ==10
+			&& config.getRockUpperBound() ==12 && config.getFogLowerBound() ==3 && config.getFogUpperBound() ==7
+			&& config.getLongRangeLimit() ==9)
+		{
+			cout << "PASS" << endl;
+		}
+		else
+		{
+			cout << "FAIL" << endl;
+		}
 
 	}
-	
+	//Any error from config
+	catch (const runtime_error& e)
+	{
+		cout << "FAIL" << endl;
+		cout << '\t' << "Constructor thrown exception: \n" << e.what() << endl;
+		return false;
+	}
+	return true;
 
+
+
+}
+
+bool CheckingValidConfigFileMissingParams()
+{
+	return true;
 }
 
 
@@ -52,8 +93,10 @@ bool CheckFileName(string& fileName)
 int main()
 {
 	cout << "Config Class Unit Tests" << endl;
-	string file = "test1.txt";
-	Config config(file);
+	string file = "test1.tt";
+	//Config config(file);
+	CheckFileName(file);
+
 	
 	
 }

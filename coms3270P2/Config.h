@@ -1,6 +1,26 @@
 #pragma once
 #include <string>
+#include <stdexcept> 
+
 using namespace std;
+
+class FileNotFoundError : public runtime_error {
+public:
+	explicit FileNotFoundError(const std::string& msg)
+		: runtime_error(msg) {}
+};
+
+class InvalidConfigValueError : public std::runtime_error {
+public:
+	explicit InvalidConfigValueError(const std::string& msg)
+		: std::runtime_error(msg) {}
+};
+
+class BadConfigFormatError : public std::runtime_error {
+public:
+	explicit BadConfigFormatError(const std::string& msg)
+		: std::runtime_error(msg) {}
+};
 
 
 
