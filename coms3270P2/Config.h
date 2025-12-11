@@ -4,6 +4,7 @@
 
 using namespace std;
 
+//Special exceptions to make tests easier for config parsing
 class FileNotFoundError : public runtime_error {
 public:
 	explicit FileNotFoundError(const std::string& msg)

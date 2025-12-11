@@ -157,6 +157,11 @@ void Config::parseFile(string& filePath)
 
 		//Find the = sign to split keys and values
 		int equalPosition = line.find('=');
+		//Then there was no = sign in the valid line, not a comment or whitespace, then the file is invalid
+		if (equalPosition == false)
+		{
+			throw BadConfigFormatError("Invalid key/value line format: " + line);
+		}
 		
 		string key = line.substr(0, equalPosition);
 		string value = line.substr(equalPosition + 1, line.length() - equalPosition);

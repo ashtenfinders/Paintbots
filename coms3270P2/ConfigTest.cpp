@@ -197,21 +197,49 @@ void ExtraWhitespace()
 
 	}
 }
-void TestCommentOnly()
+void TestInvalidNonCommentOrWhitespaceLine()
 {
-	cout << "Checking a comment only file: ";
+	cout << "Checking invalid config file with invalid lines (non commented or whitespace lines without an = sign): ";
+
 	try
 	{
-		string fileName = ""
-
+		string fileName = "invalid_line.txt";
+		string fileName1 = "test1.txt";
+		Config config(fileName);
+		Config config1(fileName1);
+		cout << "FAIL\n\t No exception thrown" << endl;
 	}
 	catch (const runtime_error& e)
 	{
+		cout << "PASS" << endl;
 
 	}
 }
 
+void TestDuplicateKeys()
+{
+	cout << "Checking duplicate keys (last one wins): ";
 
+	try
+	{
+		string fileName = "duplicate_keys.txt";
+		Config config(fileName);
+		if (config.getHitDuration() == 40 && config.getPaintBlobLimit() == 2 &&
+			config.getRockLowerBound() == 9)
+		{
+			cout << "PASS" << endl;
+		}
+		else
+		{
+			cout << "FAIL" << endl;
+		}
+
+	}
+	catch (const runtime_error& e)
+	{
+		cout << "FAIL\n\t" << "Constructor thrown exception: \n" << e.what() << endl;
+	}
+}
 
 
 
@@ -225,14 +253,14 @@ int main()
 {
 	cout << "Config Class Unit Tests" << endl;
 	string file = "test1.tt";
-	//Config config(file);
-	//CheckFileName(file);
-	//CheckingValidConfigFileAllParams();
-	//CheckingValidConfigFileMissingParams();
-	//InvalidFileNoEquals();
-	//InvalidBadInt();
-	//MixedCaseTest();
+	CheckFileName(file);
+	CheckingValidConfigFileAllParams();
+	CheckingValidConfigFileMissingParams();
+	InvalidFileNoEquals();
+	InvalidBadInt();
+	MixedCaseTest();
 	ExtraWhitespace();
-	
+	TestInvalidNonCommentOrWhitespaceLine();
+	TestDuplicateKeys();
 	
 }
