@@ -58,5 +58,26 @@
     <Text Include="validAllParams.txt">
       <Filter>Resource Files</Filter>
     </Text>
+    <Text Include="missing.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="invalid_no_equals.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="invalid_bad_int.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="mixed_case.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="extra_whitespace.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="duplicate_keys.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="invalid_line.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
   </ItemGroup>
 </Project>

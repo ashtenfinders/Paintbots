@@ -44,6 +44,7 @@ bool CheckFileName(string& fileName)
 	return true;
 }
 
+//Note: This is for a specifc config file, may change it for 
 bool CheckingValidConfigFileAllParams()
 {
 	cout << "Checking valid config file: ";
@@ -65,7 +66,7 @@ bool CheckingValidConfigFileAllParams()
 		}
 
 	}
-	//Any error from config
+	//Any error from config (runtime_error is parent for the custom exceptions)
 	catch (const runtime_error& e)
 	{
 		cout << "FAIL" << endl;
@@ -74,14 +75,38 @@ bool CheckingValidConfigFileAllParams()
 	}
 	return true;
 
-
-
 }
 
 bool CheckingValidConfigFileMissingParams()
 {
-	return true;
+	cout << "Checking valid config file, missing parameters: ";
+
+	try
+	{
+		string fileName = "missing.txt";
+		Config config(fileName);
+		//The proper changed params plus the defaults
+		if (config.getHitDuration() == 20 && config.getRockUpperBound() == 44 && config.getPaintBlobLimit() == 30 &&
+			config.getRockLowerBound() == 10 && config.getFogLowerBound() == 5 && config.getFogUpperBound() == 10 &&
+			config.getLongRangeLimit() == 30)
+		{
+			cout << "PASS" << endl;
+		}
+		else
+		{
+			cout << "FAIL" << endl;
+		}
+
+	}
+	catch (const runtime_error& e)
+	{
+		cout << "FAIL" << endl;
+		cout << '\t' << "Constructor thrown exception: \n" << e.what() << endl;
+		return false;
+	}
 }
+
+
 
 
 
@@ -96,6 +121,8 @@ int main()
 	string file = "test1.tt";
 	//Config config(file);
 	CheckFileName(file);
+	CheckingValidConfigFileAllParams();
+
 
 	
 	

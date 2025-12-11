@@ -1,0 +1,7 @@
+hit_duration = 5
+paintblob_LIMIT = 99
+rock_lower_bound = 3
+rock_upper_BOUND = 4
+fog_lower_bound = 1
+FOG_UPPER_BOUND = 2
+long_range_LIMIT = 50

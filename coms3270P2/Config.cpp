@@ -32,6 +32,14 @@ Config::Config(string& filePath)
 	{
 		throw e;
 	}
+	catch (const InvalidConfigValueError& e)
+	{
+		throw e;
+	}
+	catch (const BadConfigFormatError& e)
+	{
+		throw e;
+	}
 	
 }
 
@@ -124,7 +132,6 @@ void Config::parseFile(string& filePath)
 	ifstream inputFile(filePath);
 	if (!inputFile.is_open())
 	{
-		//Handle error
 		throw FileNotFoundError("File Not Found At: " + filePath);
 	}
 	string line;
@@ -158,11 +165,11 @@ void Config::parseFile(string& filePath)
 		}
 		catch (const invalid_argument& e)
 		{
-			throw InvalidConfigValueError("");
+			throw InvalidConfigValueError("Unable to convert value to integer: " + line);
 		}
 		catch (const out_of_range& e)
 		{
-			throw InvalidConfigValueError("");
+			throw InvalidConfigValueError("Unable to convert value to integer: " + line);
 		}
 
 
@@ -195,9 +202,11 @@ void Config::parseFile(string& filePath)
 		{
 			longRangeLimit = intVal;
 		}
+		//If it is not one of these just skip the line?
 		else
 		{
 			//Unknown key
+			continue;
 		}
 		
 	}
