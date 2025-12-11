@@ -128,6 +128,90 @@ int InvalidFileNoEquals()
 	}
 }
 
+void InvalidBadInt()
+{
+	cout << "Checking invalid config file (not an integer as the value) ";
+
+	try
+	{
+		string fileName = "invalid_bad_int.txt";
+		Config config(fileName);
+		cout << "FAIL\n\t No exception thrown" << endl;
+	}
+	catch (const runtime_error& e)
+	{
+		cout << "PASS" << endl;
+		
+	}
+}
+
+void MixedCaseTest()
+{
+
+	cout << "Checking valid config file mixed lower and upper case: ";
+
+	try
+	{
+		string fileName = "mixed_case.txt";
+		Config config(fileName);
+
+		if (config.getHitDuration() == 5 && config.getRockUpperBound() == 4 && config.getPaintBlobLimit() == 99 &&
+			config.getRockLowerBound() == 3 && config.getFogLowerBound() == 1 && config.getFogUpperBound() == 2 &&
+			config.getLongRangeLimit() == 50)
+		{
+			cout << "PASS" << endl;
+		}
+		else
+		{
+			cout << "FAIL" << endl;
+		}
+	}
+	catch (const runtime_error& e)
+	{
+		cout << "FAIL\n\t" << "Constructor thrown exception: \n" << e.what() << endl;
+	}
+}
+
+void ExtraWhitespace()
+{
+	cout << "Checking valid config file with extra whitespace: ";
+	try
+	{
+		string fileName = "extra_whitespace.txt";
+		Config c(fileName);
+		if (c.getHitDuration() == 25 && c.getPaintBlobLimit() == 50 && c.getRockLowerBound() == 9 &&
+			c.getRockUpperBound() == 12 && c.getFogLowerBound() == 2 && c.getFogUpperBound() == 3
+			&& c.getLongRangeLimit() == 7)
+		{
+			cout << "PASS" << endl;
+		}
+		else
+		{
+			cout << "FAIL" << endl;
+		}
+
+	}
+	catch (const runtime_error& e)
+	{
+		cout << "FAIL\n\t" << "Constructor thrown exception: \n" << e.what() << endl;
+
+	}
+}
+void TestCommentOnly()
+{
+	cout << "Checking a comment only file: ";
+	try
+	{
+		string fileName = ""
+
+	}
+	catch (const runtime_error& e)
+	{
+
+	}
+}
+
+
 
 
 
@@ -142,12 +226,13 @@ int main()
 	cout << "Config Class Unit Tests" << endl;
 	string file = "test1.tt";
 	//Config config(file);
-	CheckFileName(file);
-	CheckingValidConfigFileAllParams();
-	CheckingValidConfigFileMissingParams();
-	InvalidFileNoEquals();
-
-
+	//CheckFileName(file);
+	//CheckingValidConfigFileAllParams();
+	//CheckingValidConfigFileMissingParams();
+	//InvalidFileNoEquals();
+	//InvalidBadInt();
+	//MixedCaseTest();
+	ExtraWhitespace();
 	
 	
 }

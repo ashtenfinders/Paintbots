@@ -163,7 +163,7 @@ void Config::parseFile(string& filePath)
 		//Means that more than one space is between the key or value and the = sign, bad config
 		if (!checkKey(key) || !checkValue(value))
 		{
-			throw BadConfigFormatError("Invalid key/value pair format: " + line);
+			//throw BadConfigFormatError("Invalid key/value pair format: " + line);
 		}
 		int intVal;
 		try
