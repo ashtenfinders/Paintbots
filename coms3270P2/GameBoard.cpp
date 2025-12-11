@@ -13,5 +13,15 @@ GameBoard& GameBoard::getInstance(string password)
 	return instance;
 }
 
+void GameBoard::resetBoard()
+{
+
+}
+
+Square& getSquareContent(const Location& location)
+{
+
+}
+
 
 

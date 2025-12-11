@@ -2,6 +2,8 @@
 #include "Util.h"
 #include "Content.h"
 #include "Square.h"
+#include <stdexcept>
+using namespace std;
 class Square
 {
 public:
@@ -37,22 +39,26 @@ class AgentSquare : public Square
 private:
 	SquareColorContent agentSquareColor = SquareColorContent(None);
 public:
-	AgentSquare(Color, bool, bool, bool, Color);
-	AgentSquare(InternalSquare); 
+	//AgentSquare(Color, bool, bool, bool, Color);
+	//AgentSquare(InternalSquare); 
 	//Converting an internal square to an agentsquare
+	AgentSquare();
 	void convert(InternalSquare&);
 
 };
 
 //Internal square is used in game execution. Additional member variables and methods can be added to this class to support game execution
-
 class InternalSquare : public Square
 {
 private:
 	SquareColorContent internalSquareColor = SquareColorContent(None);
+	//Default direction is east!
 	RobotContent RobotInstance = RobotContent(None, Direction{ 0,1 }, None);
+
+
 public:
 	InternalSquare();
+	//SquareColorContent& getInternalSquareColor();
 
 };
 

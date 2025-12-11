@@ -1,5 +1,6 @@
 #include "Square.h"
 
+
 //Initialize the static instances
 NotPresent Square::NotPresentInstance{};
 RockContent Square::RockInstance{};
@@ -23,47 +24,52 @@ ObscuredSquare::ObscuredSquare() : Square()
 
 }
 
-//Note my current solution is to: Create a new robot content each time an agentsquare is created
-//This may or may not be the solution I want,
-//Since I am creating objects on the heap here, I need to implement a destructor for AgentSquare
-AgentSquare::AgentSquare(Color squareColor, bool rockPresent, bool fogPresent, bool robotPresent, Color robotColor)
+AgentSquare::AgentSquare()
 {
-    //This copies contents from rhs to lhs
-    agentSquareColor = SquareColorContent(squareColor);
-    SquareColor = &agentSquareColor;
 
-
-    if (rockPresent)
-    {
-        Rock = &RockInstance;
-    }
-    if (fogPresent)
-    {
-        Fog = &FogInstance;
-    }
-
-    //This might not be needed!
-    if (robotPresent)
-    {
-        RobotContent* robotContent = new RobotContent(robotColor, Direction(), robotColor);
-        //Upcasting is automatic!
-        Robot = robotContent;
-    }
 }
 
-AgentSquare::AgentSquare(InternalSquare s)
-{
-    
-}
 
+
+
+//An agent square can only be created from an internal square
 void AgentSquare::convert(InternalSquare& s)
 {
-    
+    if (s.SquareColor != &NotPresentInstance)
+    {
+        SquareColorContent* colorContent = dynamic_cast<SquareColorContent*>(s.SquareColor);
+        if (colorContent == nullptr)
+        {
+            throw runtime_error("Downcast failure");
+        }
+        else
+        {
+            agentSquareColor = SquareColorContent(colorContent->getColor());
+            SquareColor = &agentSquareColor;
+        }
+    }
+    if (s.Robot != &NotPresentInstance)
+    {
+        Robot = s.Robot;
+    }
+    if (s.Fog != &NotPresentInstance)
+    {
+        Fog = s.Fog;
+    }
+    if (s.Rock != &NotPresentInstance)
+    {
+        Rock = s.Rock;
+    }
+    if (s.Wall != &NotPresentInstance)
+    {
+        Wall = s.Wall;
+    }
+
 }
 
 InternalSquare::InternalSquare()
 {
-    AgentSquare agentSquare(*this);
+    
 
 }
 
