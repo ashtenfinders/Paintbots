@@ -3,17 +3,21 @@
 #include "Square.h"
 #include "Config.h"
 #include "RobotMoveRequest.h"
+#include <random>
+#include <algorithm>
+#include <vector>
+
 class GameBoard
 {
-private:
-	//This removes the ability to create a copy of this class
-	GameBoard(const GameBoard&) = delete;
-	GameBoard& operator=(const GameBoard&) = delete;
-	GameBoard();
+
 	//I can add private members and methods to this class
 public:
-	//typedef AgentSquare ROW[BOARD_SIZE + 2];
-	typedef AgentSquare ROW[15 + 2];
+	
+	const static int BOARD_SIZE = 15;
+	
+	//Full row
+	typedef AgentSquare ROW[BOARD_SIZE + 2];
+	//Short row
 	typedef AgentSquare SROW[3];
 
 	static GameBoard& getInstance(string);
@@ -45,6 +49,17 @@ public:
 	void testPrintBoard();
 	void testPrintSquare(Location);
 
+private:
+	//This removes the ability to create a copy of this class
+	GameBoard(const GameBoard&) = delete;
+	GameBoard& operator=(const GameBoard&) = delete;
+	//Generating a seed
+	GameBoard() : gen(random_device{}()) {}
+
+	InternalSquare board[BOARD_SIZE + 2][BOARD_SIZE + 2];
+	Config config;
+	mt19937 gen;
+	int getRandomNumber(int, int);
 
 
 

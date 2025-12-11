@@ -24,6 +24,7 @@ ObscuredSquare::ObscuredSquare() : Square()
 
 }
 
+
 AgentSquare::AgentSquare()
 {
 
@@ -35,7 +36,7 @@ AgentSquare::AgentSquare()
 //An agent square can only be created from an internal square
 void AgentSquare::convert(InternalSquare& s)
 {
-    if (s.SquareColor != &NotPresentInstance)
+    if (s.SquareColor->isPresent())
     {
         SquareColorContent* colorContent = dynamic_cast<SquareColorContent*>(s.SquareColor);
         if (colorContent == nullptr)
@@ -48,19 +49,19 @@ void AgentSquare::convert(InternalSquare& s)
             SquareColor = &agentSquareColor;
         }
     }
-    if (s.Robot != &NotPresentInstance)
+    if (s.Robot->isPresent())
     {
         Robot = s.Robot;
     }
-    if (s.Fog != &NotPresentInstance)
+    if (s.Fog->isPresent())
     {
         Fog = s.Fog;
     }
-    if (s.Rock != &NotPresentInstance)
+    if (s.Rock->isPresent())
     {
         Rock = s.Rock;
     }
-    if (s.Wall != &NotPresentInstance)
+    if (s.Wall->isPresent())
     {
         Wall = s.Wall;
     }

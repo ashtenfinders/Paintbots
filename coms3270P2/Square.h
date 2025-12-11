@@ -1,8 +1,9 @@
 #pragma once
 #include "Util.h"
 #include "Content.h"
-#include "Square.h"
 #include <stdexcept>
+
+
 using namespace std;
 class Square
 {
@@ -33,20 +34,6 @@ public:
 	ObscuredSquare();
 };
 
-//Agent squares contain only information that is allowed for use by agents to determine their next move
-class AgentSquare : public Square
-{
-private:
-	SquareColorContent agentSquareColor = SquareColorContent(None);
-public:
-	//AgentSquare(Color, bool, bool, bool, Color);
-	//AgentSquare(InternalSquare); 
-	//Converting an internal square to an agentsquare
-	AgentSquare();
-	void convert(InternalSquare&);
-
-};
-
 //Internal square is used in game execution. Additional member variables and methods can be added to this class to support game execution
 class InternalSquare : public Square
 {
@@ -61,4 +48,20 @@ public:
 	//SquareColorContent& getInternalSquareColor();
 
 };
+
+//Agent squares contain only information that is allowed for use by agents to determine their next move
+class AgentSquare : public Square
+{
+private:
+	SquareColorContent agentSquareColor = SquareColorContent(None);
+public:
+	//AgentSquare(Color, bool, bool, bool, Color);
+	//AgentSquare(InternalSquare); 
+	//Converting an internal square to an agentsquare
+	AgentSquare();
+	void convert(InternalSquare&);
+
+};
+
+
 
