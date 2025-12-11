@@ -25,6 +25,7 @@ Config::Config()
 //Note string& is a reference!!
 Config::Config(string& filePath)
 {
+	//When the constructor throws no instance of the object is created!!
 	try {
 		parseFile(filePath);
 	}
@@ -125,7 +126,14 @@ string Config::toLowerCase(string& line)
 
 void Config::parseFile(string& filePath)
 {
-	
+	//Initialize the defaults
+	hitDuration = 20;
+	paintBlobLimit = 30;
+	rockLowerBound = 10;
+	rockUpperBound = 20;
+	fogLowerBound = 5;
+	fogUpperBound = 10;
+	longRangeLimit = 30;
 	//ifstream* inputFile = new ifstream(filePath);
 	//^^Creates ifstream object on the heap and gives us a pointer on the stack called input file
 	//This is creating an ifstream object with inputFile as the name on the stack!
@@ -205,7 +213,7 @@ void Config::parseFile(string& filePath)
 		//If it is not one of these just skip the line?
 		else
 		{
-			//Unknown key
+			//Unknown key, just skip and continue
 			continue;
 		}
 		

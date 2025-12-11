@@ -1,1 +1,2 @@
+hello = 20
 HIT_DURATION 28

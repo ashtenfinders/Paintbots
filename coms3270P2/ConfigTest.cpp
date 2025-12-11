@@ -107,6 +107,28 @@ bool CheckingValidConfigFileMissingParams()
 }
 
 
+int InvalidFileNoEquals()
+{
+
+	cout << "Checking invalid config file (missing '=') ";
+
+	try
+	{
+		string fileName = "invalid_no_equals.txt";
+		Config config(fileName);
+		cout << "FAIL\n\t No exception thrown" << endl;
+		return false;
+		
+	}
+
+	catch (const runtime_error& e)
+	{
+		cout << "PASS" << endl;
+		return true;
+	}
+}
+
+
 
 
 
@@ -122,6 +144,8 @@ int main()
 	//Config config(file);
 	CheckFileName(file);
 	CheckingValidConfigFileAllParams();
+	CheckingValidConfigFileMissingParams();
+	InvalidFileNoEquals();
 
 
 	
