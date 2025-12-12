@@ -100,9 +100,10 @@ void GameBoard::resetBoard()
 			}
 		}
 	}
-	
+	Color colors[2]{Red, Blue};
 	vector<int> playerPositions = chooseSquares(2, knownFilledSquares);
 	count = 0;
+	int colorCount = 0;
 	for (int i = 1; i < BOARD_SIZE + 1; i++)
 	{
 		for (int j = 1; j < BOARD_SIZE + 1; j++)
@@ -110,7 +111,8 @@ void GameBoard::resetBoard()
 			if (find(playerPositions.begin(), playerPositions.end(), count) != playerPositions.end())
 			{
 				//Come back to this!!!!
-				//board[i][j].setRobot();
+				board[i][j].setRobot(colors[colorCount], Direction{0, 1}, colors[colorCount]);
+				colorCount++;
 			}
 		}
 	}
@@ -244,11 +246,12 @@ bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 		currentSquare.Robot = &Square::NotPresentInstance;
 
 		//Come back to this!!
-		newSquare.setRobot(rc->getColor(), rc->getDirection());
+		newSquare.setRobot(rc->getColor(), rc->getDirection(), rc->getPaintColor());
 
 		//Set the new location!
 		robotLocation.row = newRow;
 		robotLocation.col = newCol;
+		return true;
 
 
 		
@@ -273,10 +276,21 @@ bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 bool GameBoard::paintBlobHit(Color robotColor, RobotMoveRequest moveRequest)
 {
 
-}
-void GameBoard::setSquareColor(const Location& loc, Color color)
-{
 
+}
+
+void GameBoard::setSquareColor(const Location& location, Color color)
+{
+	if (location.row < 0 || location.row >= BOARD_SIZE + 2 ||
+		location.col < 0 || location.col >= BOARD_SIZE + 2)
+	{
+		throw runtime_error("Index out of bounds");
+	}
+	InternalSquare& square = board[location.row][location.col];
+	square.setSquareColor(color);
+
+	
+	
 }
 
 const RobotContent& GameBoard::getRobotContent(Color robotColor)
