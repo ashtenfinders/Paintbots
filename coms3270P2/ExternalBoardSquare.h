@@ -11,5 +11,7 @@ public:
 	SquareInfo getSquareInfo() const override;
 	RobotInfo getRobotInfo() const override;
 
+private:
+	SquareInfo visibleInfo;
 };
 

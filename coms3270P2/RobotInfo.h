@@ -12,5 +12,5 @@ class RobotInfo
 {
 public:
 	bool robotPresent;
-	//PBColor color; //Robot Color
+	PBColor color; //Robot Color
 };
