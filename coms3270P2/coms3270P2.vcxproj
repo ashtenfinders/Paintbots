@@ -143,6 +143,7 @@
     <Text Include="invalid_bad_int.txt" />
     <Text Include="invalid_line.txt" />
     <Text Include="invalid_no_equals.txt" />
+    <Text Include="Makefile" />
     <Text Include="missing.txt" />
     <Text Include="mixed_case.txt" />
     <Text Include="test1.txt" />
