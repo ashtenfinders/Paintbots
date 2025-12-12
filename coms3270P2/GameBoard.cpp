@@ -82,7 +82,7 @@ void GameBoard::resetBoard()
 		for (int j = 1; j < BOARD_SIZE + 1; j++)
 		{
 			bool filled = false;
-
+			board[i][j].setSquareColor(White);
 			if (find(fogRandomSquares.begin(), fogRandomSquares.end(), count) != fogRandomSquares.end())
 			{
 				board[i][j].Fog = &Square::FogInstance;
@@ -98,6 +98,7 @@ void GameBoard::resetBoard()
 			{
 				knownFilledSquares.push_back(count);
 			}
+			count++;
 		}
 	}
 	Color colors[2]{Red, Blue};
@@ -114,16 +115,20 @@ void GameBoard::resetBoard()
 				board[i][j].setRobot(colors[colorCount], Direction{0, 1}, colors[colorCount]);
 				colorCount++;
 			}
+			count++;
 		}
 	}
 
 	
 }
-GameBoard::GameBoard()
+GameBoard::GameBoard() : gen(random_device{}())
 {
 	////Set the wall border and initialize the board
 	bool borderRow = false;
 	bool borderCol = false;
+	turnNumberValue = 0;
+	
+	
 	
 	for (int i = 0; i < BOARD_SIZE + 2; i++)
 	{
@@ -275,7 +280,7 @@ bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 
 bool GameBoard::paintBlobHit(Color robotColor, RobotMoveRequest moveRequest)
 {
-
+	return false;
 
 }
 
@@ -450,10 +455,182 @@ GameBoard::SROW* GameBoard::getShortRangeScan(Color color)
 }
 void GameBoard::testPrintBoard()
 {
+	
+	for (int i = 1; i < BOARD_SIZE + 1; i++)
+	{
+		for (int j = 1; j < BOARD_SIZE + 1; j++)
+		{
+			char char1;
+			char char2;
+			char char3;
+
+			InternalSquare& square = board[i][j];
+
+			if (square.Fog->isPresent() && square.Rock->isPresent())
+			{
+				char2 = 'X';
+			}
+			else if (square.Fog->isPresent())
+			{
+				char2 = 'F';
+			}
+			else if (square.Rock->isPresent())
+			{
+				char2 = 'R';
+			}
+			else
+			{
+				char2 = '-';
+			}
+
+			if (!(square.SquareColor->isPresent()))
+			{
+				char1 = '-';
+			}
+			else
+			{
+				SquareColorContent* colorContent = dynamic_cast<SquareColorContent*>(square.SquareColor);
+				if (colorContent == nullptr)
+				{
+					throw runtime_error("Downcast failure");
+				}
+
+
+				if (colorContent->getColor() == Red)
+				{
+					char1 = 'R';
+				}
+				else if (colorContent->getColor() == Blue)
+				{
+					char1 = 'B';
+				}
+				else if (colorContent->getColor() == White)
+				{
+					char1 = 'W';
+				}
+				else
+				{
+					char1 = '-';
+				}
+			}
+			
+			if (!(square.Robot->isPresent()))
+			{
+				char3 = '-';
+			}
+			else
+			{
+				RobotContent* robotContent = dynamic_cast<RobotContent*>(square.Robot);
+				if (robotContent == nullptr)
+				{
+					throw runtime_error("Downcast failure");
+				}
+				if (robotContent->getColor() == Blue)
+				{
+					char3 = 'B';
+				}
+				else if (robotContent->getColor() == Red)
+				{
+					char3 = 'R';
+				}
+				else
+				{
+					//Not possible
+					char3 = '-';
+				}
+			}
+			
+			cout << char1 << char2 << char3 << " ";
+
+		}
+		cout << endl;
+
+
+	}
 
 }
 void GameBoard::testPrintSquare(Location location)
 {
+	char char1;
+	char char2;
+	char char3;
+	InternalSquare& square = board[location.row][location.col];
+
+	if (square.Fog->isPresent() && square.Rock->isPresent())
+	{
+		char2 = 'X';
+	}
+	else if (square.Fog->isPresent())
+	{
+		char2 = 'F';
+	}
+	else if (square.Rock->isPresent())
+	{
+		char2 = 'R';
+	}
+	else
+	{
+		char2 = '-';
+	}
+
+	if (!(square.SquareColor->isPresent()))
+	{
+		char1 = '-';
+	}
+	else
+	{
+		SquareColorContent* colorContent = dynamic_cast<SquareColorContent*>(square.SquareColor);
+		if (colorContent == nullptr)
+		{
+			throw runtime_error("Downcast failure");
+		}
+
+
+		if (colorContent->getColor() == Red)
+		{
+			char1 = 'R';
+		}
+		else if (colorContent->getColor() == Blue)
+		{
+			char1 = 'B';
+		}
+		else if (colorContent->getColor() == White)
+		{
+			char1 = 'W';
+		}
+		else
+		{
+			char1 = '-';
+		}
+	}
+
+	if (!(square.Robot->isPresent()))
+	{
+		char3 = '-';
+	}
+	else
+	{
+		RobotContent* robotContent = dynamic_cast<RobotContent*>(square.Robot);
+		if (robotContent == nullptr)
+		{
+			throw runtime_error("Downcast failure");
+		}
+		if (robotContent->getColor() == Blue)
+		{
+			char3 = 'B';
+		}
+		else if (robotContent->getColor() == Red)
+		{
+			char3 = 'R';
+		}
+		else
+		{
+			//Not possible
+			char3 = '-';
+		}
+	}
+
+	cout << char1 << char2 << char3 << endl;
 
 }
 

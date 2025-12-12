@@ -6,6 +6,7 @@
 #include <random>
 #include <algorithm>
 #include <vector>
+#include <iostream>
 
 
 class GameBoard
@@ -56,7 +57,7 @@ private:
 	GameBoard(const GameBoard&) = delete;
 	GameBoard& operator=(const GameBoard&) = delete;
 	//Generating a seed
-	GameBoard() : gen(random_device{}()) {}
+	GameBoard();
 
 	InternalSquare board[BOARD_SIZE + 2][BOARD_SIZE + 2];
 	Config config;
