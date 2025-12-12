@@ -9,12 +9,7 @@ enum PBSquareContent
 	WALL
 };
 
-enum PBColor
-{
-	RED,
-	BLUE, 
-	WHITE
-};
+
 
 class SquareInfo
 {

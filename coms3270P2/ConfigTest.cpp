@@ -40,6 +40,12 @@ bool CheckFileName(string& fileName)
 		cout << '\t' << e.what() << endl;
 		return false;
 	}
+	catch (const runtime_error& e)
+	{
+		cout << "FAIL" << endl;
+		cout << '\t' << e.what() << endl;
+		return false;
+	}
 	cout << "PASS" << endl;
 	return true;
 }

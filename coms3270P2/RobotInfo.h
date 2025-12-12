@@ -1,5 +1,5 @@
 #pragma once
-
+#include "SquareInfo.h"
 enum PBDirection
 {
 	NORTH, //Up
@@ -8,9 +8,18 @@ enum PBDirection
 	WEST //Left
 };
 
+enum PBColor
+{
+	RED,
+	BLUE,
+	WHITE
+};
+
 class RobotInfo
 {
 public:
 	bool robotPresent;
+
 	PBColor color; //Robot Color
+	
 };
