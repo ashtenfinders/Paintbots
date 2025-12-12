@@ -1,0 +1,19 @@
+#pragma once
+#include<string>
+#include "Config.h"
+#include "GameBoard.h"
+
+using namespace std;
+class GameLogic
+{
+public:
+	static GameLogic& getInstance(string password);
+	void resetGame();
+	void resetGame(Config c);
+
+	void playGame(string redname, string bluename);
+
+private:
+	GameBoard& gameBoard;
+};
+

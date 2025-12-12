@@ -1,5 +1,6 @@
 #include "GameBoard.h"
 #include <stdexcept>
+#include "GameLogic.h"
 
 
 
@@ -14,6 +15,8 @@ GameBoard& GameBoard::getInstance(string password)
 	}
 	return instance;
 }
+
+
 
 int GameBoard::getRandomNumber(int left, int right)
 {

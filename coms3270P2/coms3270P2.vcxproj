@@ -126,7 +126,10 @@
     <ClCompile Include="Config.cpp" />
     <ClCompile Include="Content.cpp" />
     <ClCompile Include="GameBoard.cpp" />
+    <ClCompile Include="GameLogic.cpp" />
+    <ClCompile Include="RobotAgentRoster.cpp" />
     <ClCompile Include="Square.cpp" />
+    <ClCompile Include="TestAgents.cpp" />
     <ClCompile Include="TestGameBoard.cpp" />
     <ClCompile Include="Util.cpp" />
   </ItemGroup>
@@ -134,8 +137,12 @@
     <ClInclude Include="Config.h" />
     <ClInclude Include="Content.h" />
     <ClInclude Include="GameBoard.h" />
+    <ClInclude Include="GameLogic.h" />
+    <ClInclude Include="RobotAgent.h" />
+    <ClInclude Include="RobotAgentRoster.h" />
     <ClInclude Include="RobotMoveRequest.h" />
     <ClInclude Include="Square.h" />
+    <ClInclude Include="TestAgents.h" />
     <ClInclude Include="Util.h" />
   </ItemGroup>
   <ItemGroup>
