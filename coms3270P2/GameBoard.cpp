@@ -165,10 +165,22 @@ void GameBoard::resetBoard(Config c)
 
 }
 
-//Square& getSquareContent(const Location& location)
-//{
+Square& GameBoard::getSquareContent(const Location& location)
+{
+	if (location.row < 0 || location.row >= BOARD_SIZE + 2 ||
+		location.col < 0 || location.col >= BOARD_SIZE + 2)
+	{
+		throw runtime_error("Index out of bounds");
+	}
 	
-//}
+	return board[location.row][location.col];
+
+}
+
+bool GameBoard::moveRobot(RobotMoveRequest moveRequest)
+{
+
+}
 
 
 

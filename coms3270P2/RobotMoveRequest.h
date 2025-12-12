@@ -11,5 +11,6 @@ struct RobotMoveRequest
 {
 	RobotMove move;
 	bool fire;
+	bool longRangeScan;
 };
 
