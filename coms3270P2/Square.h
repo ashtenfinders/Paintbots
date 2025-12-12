@@ -45,7 +45,8 @@ private:
 
 public:
 	InternalSquare();
-	//SquareColorContent& getInternalSquareColor();
+	//Note: Robot color, Direction, Paint color
+	void setRobot(Color, Direction);
 
 };
 

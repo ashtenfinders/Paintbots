@@ -6,6 +6,7 @@
 #include <random>
 #include <algorithm>
 #include <vector>
+#include <unordered_map>
 
 class GameBoard
 {
@@ -59,8 +60,14 @@ private:
 	InternalSquare board[BOARD_SIZE + 2][BOARD_SIZE + 2];
 	Config config;
 	mt19937 gen;
+	Location redRobotLocation;
+	Location blueRobotLocation;
 	int getRandomNumber(int, int);
+	vector<int> chooseSquares(int);
+	vector<int> chooseSquares(int, vector<int>&);
 
+	
+	
 
 
 

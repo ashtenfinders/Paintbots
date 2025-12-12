@@ -67,6 +67,13 @@ void AgentSquare::convert(InternalSquare& s)
     }
 
 }
+//Come back to this!
+void InternalSquare::setRobot(Color robotColor, Direction direction)
+{
+    RobotInstance = RobotContent(robotColor, direction, None);
+    Robot = &RobotInstance;
+}
+
 
 InternalSquare::InternalSquare()
 {
