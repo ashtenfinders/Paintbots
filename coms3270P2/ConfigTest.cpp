@@ -83,7 +83,7 @@ bool CheckingValidConfigFileAllParams()
 
 }
 
-bool CheckingValidConfigFileMissingParams()
+void CheckingValidConfigFileMissingParams()
 {
 	cout << "Checking valid config file, missing parameters: ";
 
@@ -108,7 +108,7 @@ bool CheckingValidConfigFileMissingParams()
 	{
 		cout << "FAIL" << endl;
 		cout << '\t' << "Constructor thrown exception: \n" << e.what() << endl;
-		return false;
+	
 	}
 }
 
