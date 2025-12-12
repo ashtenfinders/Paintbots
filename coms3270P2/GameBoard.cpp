@@ -164,9 +164,62 @@ GameBoard::GameBoard() : gen(random_device{}())
 
 void GameBoard::resetBoard(Config c)
 {
-	//Default operator =
 	config = c;
-	
+	config = Config();
+	int fogSquares = getRandomNumber(config.getFogLowerBound(), config.getFogUpperBound());
+	int rockSquares = getRandomNumber(config.getRockLowerBound(), config.getRockUpperBound());
+
+	vector<int> fogRandomSquares = chooseSquares(fogSquares);
+	vector<int> rockRandomSquares = chooseSquares(rockSquares);
+	vector<int> knownFilledSquares;
+
+
+
+	//Randomly add rocks and fog to the board
+	int count = 0;
+	for (int i = 1; i < BOARD_SIZE + 1; i++)
+	{
+		for (int j = 1; j < BOARD_SIZE + 1; j++)
+		{
+			bool filled = false;
+			board[i][j].setSquareColor(White);
+			if (find(fogRandomSquares.begin(), fogRandomSquares.end(), count) != fogRandomSquares.end())
+			{
+				board[i][j].Fog = &Square::FogInstance;
+				filled = true;
+
+			}
+			if (find(rockRandomSquares.begin(), rockRandomSquares.end(), count) != rockRandomSquares.end())
+			{
+				board[i][j].Rock = &Square::RockInstance;
+				filled = true;
+			}
+			if (filled)
+			{
+				knownFilledSquares.push_back(count);
+			}
+			count++;
+		}
+	}
+	Color colors[2]{ Red, Blue };
+	vector<int> playerPositions = chooseSquares(2, knownFilledSquares);
+	count = 0;
+	int colorCount = 0;
+	for (int i = 1; i < BOARD_SIZE + 1; i++)
+	{
+		for (int j = 1; j < BOARD_SIZE + 1; j++)
+		{
+			if (find(playerPositions.begin(), playerPositions.end(), count) != playerPositions.end())
+			{
+				//Come back to this!!!!
+				board[i][j].setRobot(colors[colorCount], Direction{ 0, 1 }, colors[colorCount]);
+				colorCount++;
+			}
+			count++;
+		}
+	}
+
+
 
 
 
