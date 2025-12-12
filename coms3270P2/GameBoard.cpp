@@ -376,17 +376,76 @@ int GameBoard::redScore() const
 		}
 	}
 }
+//Note need to remember to keep track of this currently am not!
 int GameBoard::turnNumber() const
 {
+	return turnNumberValue;
 
 }
 
-GameBoard::ROW* GameBoard::getLongRangeScan(Color color) const
-{
 
-}
-GameBoard::SROW* GameBoard::getShortRangeScan(Color color) const
+//Can see fog squares and what is in them
+//A different object in part c will handle if the requesting robot is in fog??
+GameBoard::ROW* GameBoard::getLongRangeScan(Color color) 
 {
+	
+	Location& robotLocation = blueRobotLocation;
+	if (color == Red)
+	{
+		robotLocation = redRobotLocation;
+	}
+	else if (color == Blue)
+	{
+		robotLocation = blueRobotLocation;
+	}
+	else
+	{
+		throw runtime_error("No robot with that color.");
+	}
+
+
+	for (int i = 0; i < BOARD_SIZE + 2; i++)
+	{
+		for (int j = 0; j < BOARD_SIZE + 2; j++)
+		{
+			longRangeScan[i][j] = AgentSquare();
+			longRangeScan[i][j].convert(board[i][j]);
+		}
+	}
+	return longRangeScan;
+	
+}
+//3x3
+GameBoard::SROW* GameBoard::getShortRangeScan(Color color) 
+{
+	Location& robotLocation = blueRobotLocation;
+	SROW* matrix = shortRangeBlue;
+	if (color == Red)
+	{
+		robotLocation = redRobotLocation;
+		matrix = shortRangeRed;
+	}
+	else if (color == Blue)
+	{
+		robotLocation = blueRobotLocation;
+		matrix = shortRangeBlue;
+	}
+	else
+	{
+		throw runtime_error("No robot with that color.");
+	}
+
+	for (int i = 0; i < SHORT_RANGE; i++)
+	{
+		int row = robotLocation.row - 1 + i;
+		for (int j =0; j < SHORT_RANGE; j++)
+		{
+			int col = robotLocation.col - 1 + j;
+			matrix[i][j] = AgentSquare();
+			matrix[i][j].convert(board[row][col]);
+		}
+	}
+	return matrix;
 
 }
 void GameBoard::testPrintBoard()

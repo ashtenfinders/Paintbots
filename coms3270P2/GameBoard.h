@@ -15,11 +15,12 @@ class GameBoard
 public:
 	
 	const static int BOARD_SIZE = 15;
+	const static int SHORT_RANGE = 3;
 	
 	//Full row
 	typedef AgentSquare ROW[BOARD_SIZE + 2];
 	//Short row
-	typedef AgentSquare SROW[3];
+	typedef AgentSquare SROW[SHORT_RANGE];
 
 	static GameBoard& getInstance(string);
 
@@ -43,9 +44,9 @@ public:
 	int redScore() const;
 	int turnNumber() const;
 
-	ROW* getLongRangeScan(Color) const;
+	ROW* getLongRangeScan(Color);
 
-	SROW* getShortRangeScan(Color) const;
+	SROW* getShortRangeScan(Color);
 
 	void testPrintBoard();
 	void testPrintSquare(Location);
@@ -62,6 +63,15 @@ private:
 	mt19937 gen;
 	Location redRobotLocation;
 	Location blueRobotLocation;
+
+	//SROW shortRangeBlue[3];
+	//SROW shortRangeRed[3];
+	AgentSquare shortRangeBlue[SHORT_RANGE][SHORT_RANGE];
+	AgentSquare shortRangeRed[SHORT_RANGE][SHORT_RANGE];
+
+	AgentSquare longRangeScan[BOARD_SIZE + 2][BOARD_SIZE + 2];
+
+	int turnNumberValue;
 	int getRandomNumber(int, int);
 	vector<int> chooseSquares(int);
 	vector<int> chooseSquares(int, vector<int>&);
