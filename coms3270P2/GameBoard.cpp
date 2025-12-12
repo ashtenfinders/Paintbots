@@ -256,25 +256,29 @@ bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 	}
 	else
 	{
-		throw runtime_error("Not a color which belongs to a robot!");
+		return false;
+		//throw runtime_error("Not a color which belongs to a robot!");
 	}
 	InternalSquare& currentSquare = board[robotLocation.row][robotLocation.col];
 	//Make sure there is a robot on this square
 	if (!(currentSquare.Robot->isPresent()))
 	{
 		//Shouldn't happen!
-		throw runtime_error("Not at location!");
+		//throw runtime_error("Not at location!");
+		return false;
 	}
 	RobotContent* rc = dynamic_cast<RobotContent*>(currentSquare.Robot);
 	if (rc == nullptr)
 	{
-		throw runtime_error("Downcast failure");
+		//throw runtime_error("Downcast failure");
+		return false;
 	}
 	
 	//On a move robot request you are always going to move!
 	if (moveRequest.move == TurnLeft)
 	{
 		rc->setRobotDir(rc->getDirection().RotateLeft());
+		
 
 	}
 	else if (moveRequest.move == TurnRight)
@@ -329,6 +333,7 @@ bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 		//Perform long range scan
 	}
 
+	return true;
 
 	
 

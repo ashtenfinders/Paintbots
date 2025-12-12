@@ -5,6 +5,7 @@
 using namespace std;
 class RobotAgent
 {
+
 public:
 	//Not sure yet whether these should all be private or public!!
 	virtual string getAgentName() = 0;
@@ -19,7 +20,7 @@ protected:
 	string agentName;
 	string agentCreator;
 	Color robotColor;
-	AgentSquare shortRangeScan[GameBoard::SHORT_RANGE][GameBoard::SHORT_RANGE];
+	//Might move this out of protected
 	AgentSquare longRangeScan[GameBoard::BOARD_SIZE + 2][GameBoard::BOARD_SIZE + 2];
 
 };

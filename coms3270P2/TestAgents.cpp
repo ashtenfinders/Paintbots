@@ -12,9 +12,28 @@ string LazyAgent::getAgentCreator()
 
 void LazyAgent::getAgentMove(RobotMoveRequest& rmr, GameBoard::SROW* srs, GameBoard::ROW* lrs)
 {
+	//Lazy agent doesn't use srs or lrs!
+	rmr.fire = true;
+	rmr.longRangeScan = false;
+	static random_device rd;
+	static mt19937 gen(rd());
+	//Inclusive
+	uniform_int_distribution<int> dist(0, 2);
 
+	int randomChoice = dist(gen);
 
-
+	if (randomChoice == 1)
+	{
+		rmr.move = TurnLeft;
+	}
+	else if (randomChoice == 0)
+	{
+		rmr.move = TurnRight;
+	}
+	else
+	{
+		rmr.move = NoMove;
+	}
 }
 //Note: The caller is now responsible for this!
 RobotAgent* LazyAgent::clone()
@@ -23,13 +42,7 @@ RobotAgent* LazyAgent::clone()
 	newAgent->agentCreator = agentCreator;
 	newAgent->agentName = agentName;
 	newAgent->robotColor = robotColor;
-	for (int i = 0; i < GameBoard::SHORT_RANGE; i++)
-	{
-		for (int j = 0; j < GameBoard::SHORT_RANGE; j++)
-		{
-			newAgent->shortRangeScan[i][j] = shortRangeScan[i][j];
-		}
-	}
+	
 
 	for (int i = 0; i < GameBoard::BOARD_SIZE + 2;i++)
 	{
@@ -67,6 +80,31 @@ string RandomAgent::getAgentCreator()
 
 void RandomAgent::getAgentMove(RobotMoveRequest& rmr, GameBoard::SROW* srs, GameBoard::ROW* lrs)
 {
+	static random_device rd;
+	static mt19937 gen(rd());
+	uniform_int_distribution<int> dist(0, 2);
+	AgentSquare robotSquare = srs[1][1];
+	int randomChoice = dist(gen);
+
+	//Turn left
+	if (randomChoice == 1)
+	{
+		rmr.move = TurnLeft;
+	}
+	//Turn right
+	else if (randomChoice == 0)
+	{
+		rmr.move = TurnRight;
+	}
+	//Move forward
+	else
+	{
+		rmr.move = MoveForward;
+	}
+
+
+
+
 
 
 }
@@ -76,13 +114,6 @@ RobotAgent* RandomAgent::clone()
 	newAgent->agentCreator = agentCreator;
 	newAgent->agentName = agentName;
 	newAgent->robotColor = robotColor;
-	for (int i = 0; i < GameBoard::SHORT_RANGE; i++)
-	{
-		for (int j = 0; j < GameBoard::SHORT_RANGE; j++)
-		{
-			newAgent->shortRangeScan[i][j] = shortRangeScan[i][j];
-		}
-	}
 
 	for (int i = 0; i < GameBoard::BOARD_SIZE + 2;i++)
 	{

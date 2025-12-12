@@ -1,5 +1,6 @@
 #pragma once
 #include "RobotAgent.h"
+#include <random>
 //The laz yrobot agent does not move from the initial square and fires a paint blob each turn in a
 //random direction
 class LazyAgent : public RobotAgent
@@ -11,7 +12,8 @@ public:
 	void setRobotColor(Color);
 	RobotAgent* clone();
 	LazyAgent();
-	
+private:
+
 
 };
 //The random robot agent moves in a random direction to a legal square
