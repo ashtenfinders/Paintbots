@@ -202,7 +202,7 @@ bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 	if (!(currentSquare.Robot->isPresent()))
 	{
 		//Shouldn't happen!
-		throw runtime_error("No at location!");
+		throw runtime_error("Not at location!");
 	}
 	RobotContent* rc = dynamic_cast<RobotContent*>(currentSquare.Robot);
 	if (rc == nullptr)
@@ -295,6 +295,33 @@ void GameBoard::setSquareColor(const Location& location, Color color)
 
 const RobotContent& GameBoard::getRobotContent(Color robotColor)
 {
+	Location& robotLocation = blueRobotLocation;
+	if (robotColor == Red)
+	{
+		robotLocation = redRobotLocation;
+	}
+	else if (robotColor == Blue)
+	{
+		robotLocation = blueRobotLocation;
+	}
+	else
+	{
+		throw runtime_error("No robot with that color.");
+	}
+
+	Square& square = getSquareContent(robotLocation);
+	if (!square.Robot->isPresent())
+	{
+		// Shouldn't happen!
+		throw runtime_error("Not at location!");
+	}
+	RobotContent* rc = dynamic_cast<RobotContent*>(square.Robot);
+	if (rc == nullptr)
+	{
+		throw runtime_error("Downcast failure");
+	}
+
+	return *rc;
 
 }
 int GameBoard::blueScore() const
