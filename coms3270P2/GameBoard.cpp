@@ -177,11 +177,142 @@ Square& GameBoard::getSquareContent(const Location& location)
 
 }
 
-bool GameBoard::moveRobot(RobotMoveRequest moveRequest)
+//If able to make the move return true!
+bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
+{
+	Location& robotLocation = redRobotLocation;
+	
+	
+	if (robotColor == Blue)
+	{
+		robotLocation = blueRobotLocation;
+	}
+	else if (robotColor == Red)
+	{
+		robotLocation = redRobotLocation;
+	}
+	else
+	{
+		throw runtime_error("Not a color which belongs to a robot!");
+	}
+	InternalSquare& currentSquare = board[robotLocation.row][robotLocation.col];
+	//Make sure there is a robot on this square
+	if (!(currentSquare.Robot->isPresent()))
+	{
+		//Shouldn't happen!
+		throw runtime_error("No at location!");
+	}
+	RobotContent* rc = dynamic_cast<RobotContent*>(currentSquare.Robot);
+	if (rc == nullptr)
+	{
+		throw runtime_error("Downcast failure");
+	}
+	
+	//On a move robot request you are always going to move!
+	if (moveRequest.move == TurnLeft)
+	{
+		rc->setRobotDir(rc->getDirection().RotateLeft());
+
+	}
+	else if (moveRequest.move == TurnRight)
+	{
+		rc->setRobotDir(rc->getDirection().RotateRight());
+	}
+	else if (moveRequest.move == MoveForward)
+	{
+		//Move forward in the proper direction!
+		int newRow = robotLocation.row + rc->getDirection().dRow;
+		int newCol = robotLocation.col + rc->getDirection().dCol;
+
+		//Check out of bounds, this should never happen though
+		if (newRow < 0 || newRow >= BOARD_SIZE + 2 || newCol < 0 || newCol >= BOARD_SIZE + 2)
+		{
+
+			return false;
+		}
+
+		InternalSquare& newSquare = board[newRow][newCol];
+
+		//Cannot move to this square
+		if (newSquare.Rock->isPresent() ||
+			newSquare.Wall->isPresent() ||
+			newSquare.Robot->isPresent())
+		{
+			return false;
+		}
+
+		currentSquare.Robot = &Square::NotPresentInstance;
+
+		//Come back to this!!
+		newSquare.setRobot(rc->getColor(), rc->getDirection());
+
+		//Set the new location!
+		robotLocation.row = newRow;
+		robotLocation.col = newCol;
+
+
+		
+	}
+	
+
+	if (moveRequest.fire)
+	{
+		//Fire paint
+	}
+
+	if (moveRequest.longRangeScan)
+	{
+		//Perform long range scan
+	}
+
+
+	
+
+}
+
+bool GameBoard::paintBlobHit(Color robotColor, RobotMoveRequest moveRequest)
+{
+
+}
+void GameBoard::setSquareColor(const Location& loc, Color color)
 {
 
 }
 
+const RobotContent& GameBoard::getRobotContent(Color robotColor)
+{
+
+}
+int GameBoard::blueScore() const
+{
+
+}
+
+int GameBoard::redScore() const
+{
+
+}
+int GameBoard::turnNumber() const
+{
+
+}
+
+GameBoard::ROW* GameBoard::getLongRangeScan(Color color) const
+{
+
+}
+GameBoard::SROW* GameBoard::getShortRangeScan(Color color) const
+{
+
+}
+void GameBoard::testPrintBoard()
+{
+
+}
+void GameBoard::testPrintSquare(Location location)
+{
+
+}
 
 
 

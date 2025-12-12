@@ -31,9 +31,9 @@ public:
 	//
 	Square& getSquareContent(const Location&);
 
-	bool moveRobot(RobotMoveRequest);
+	bool moveRobot(Color, RobotMoveRequest);
 
-	bool paintBlobHit(RobotMoveRequest);
+	bool paintBlobHit(Color, RobotMoveRequest);
 
 	void setSquareColor(const Location&, Color);
 
