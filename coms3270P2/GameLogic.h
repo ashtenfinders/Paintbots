@@ -10,6 +10,7 @@ public:
 	static GameLogic& getInstance(string password);
 	void resetGame();
 	void resetGame(Config c);
+	GameLogic();
 
 	void playGame(string redname, string bluename);
 

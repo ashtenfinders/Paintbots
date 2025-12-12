@@ -1,6 +1,7 @@
 #pragma once
 #include "RobotAgent.h"
 #include <vector>
+#include "TestAgents.h"
 class RobotAgentRoster
 {
 
@@ -12,11 +13,12 @@ public:
 	RobotAgent* operator[](const int i);
 	//Returns the robot agent pointer with the matching name
 	RobotAgent* operator[](const string);
+	~RobotAgentRoster();
 
 
 private:
-	vector<RobotAgent> agentsList;
-	//RobotAgent agentsList[];
+	vector<RobotAgent*> agentsList;
+	
 	
 
 };
