@@ -11,6 +11,7 @@ public:
 	void setRobotColor(Color);
 	RobotAgent* clone();
 	LazyAgent();
+	
 
 };
 //The random robot agent moves in a random direction to a legal square
@@ -24,10 +25,7 @@ public:
 	void setRobotColor(Color);
 	RobotAgent* clone();
 	RandomAgent();
-
 	
-
-
 
 };
 
