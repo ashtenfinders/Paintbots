@@ -326,12 +326,55 @@ const RobotContent& GameBoard::getRobotContent(Color robotColor)
 }
 int GameBoard::blueScore() const
 {
+	int blueScore = 0;
+	//Loop through the playable squares
+	for (int i = 1; i < BOARD_SIZE + 1; i++)
+	{
+
+		for (int j = 1; j < BOARD_SIZE + 1; j++)
+		{
+			if (board[i][j].SquareColor->isPresent())
+			{
+				SquareColorContent* colorContent = dynamic_cast<SquareColorContent*>(board[i][j].SquareColor);
+				if (colorContent == nullptr)
+				{
+					throw runtime_error("Downcast failure");
+				}
+				if (colorContent->getColor() == Blue)
+				{
+					blueScore++;
+				}
+			}
+			
+		}
+	}
 
 }
 
 int GameBoard::redScore() const
 {
+	int redScore = 0;
+	//Loop through the playable squares
+	for (int i = 1; i < BOARD_SIZE + 1; i++)
+	{
 
+		for (int j = 1; j < BOARD_SIZE + 1; j++)
+		{
+			if (board[i][j].SquareColor->isPresent())
+			{
+				SquareColorContent* colorContent = dynamic_cast<SquareColorContent*>(board[i][j].SquareColor);
+				if (colorContent == nullptr)
+				{
+					throw runtime_error("Downcast failure");
+				}
+				if (colorContent->getColor() == Red)
+				{
+					redScore++;
+				}
+			}
+
+		}
+	}
 }
 int GameBoard::turnNumber() const
 {
