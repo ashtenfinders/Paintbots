@@ -7,14 +7,21 @@ using namespace std;
 class GameLogic
 {
 public:
+	
 	static GameLogic& getInstance(string password);
 	void resetGame();
 	void resetGame(Config c);
-	GameLogic();
+	
+	~GameLogic();
 
 	void playGame(string redname, string bluename);
 
 private:
-	GameBoard& gameBoard;
+	GameLogic(const GameLogic&) = delete;
+	GameLogic& operator=(const GameLogic&) = delete;
+	GameLogic();
+	int turn;
+	RobotAgent* redRobot;
+	RobotAgent* blueRobot;
 };
 

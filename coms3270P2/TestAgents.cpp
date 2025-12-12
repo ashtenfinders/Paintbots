@@ -86,6 +86,9 @@ void RandomAgent::getAgentMove(RobotMoveRequest& rmr, GameBoard::SROW* srs, Game
 	AgentSquare robotSquare = srs[1][1];
 	int randomChoice = dist(gen);
 
+	rmr.fire = false;
+	rmr.longRangeScan = false;
+
 	//Turn left
 	if (randomChoice == 1)
 	{
@@ -99,6 +102,8 @@ void RandomAgent::getAgentMove(RobotMoveRequest& rmr, GameBoard::SROW* srs, Game
 	//Move forward
 	else
 	{
+		
+		
 		rmr.move = MoveForward;
 	}
 

@@ -127,6 +127,7 @@
     <ClCompile Include="Content.cpp" />
     <ClCompile Include="GameBoard.cpp" />
     <ClCompile Include="GameLogic.cpp" />
+    <ClCompile Include="PaintBot.cpp" />
     <ClCompile Include="RobotAgentRoster.cpp" />
     <ClCompile Include="Square.cpp" />
     <ClCompile Include="TestAgents.cpp" />
