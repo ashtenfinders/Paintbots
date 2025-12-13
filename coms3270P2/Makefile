@@ -12,3 +12,6 @@ Util.o: Util.cpp Util.h
 	g++ -g -c Util.cpp
 TestGameBoard.o: TestGameBoard.cpp GameBoard.h Config.h
 	g++ -g -c TestGameBoard.cpp
+
+clean:
+	rm -f *.o testgameboard
