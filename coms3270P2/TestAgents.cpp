@@ -93,18 +93,68 @@ void RandomAgent::getAgentMove(RobotMoveRequest& rmr, GameBoard::SROW* srs, Game
 	if (randomChoice == 1)
 	{
 		rmr.move = TurnLeft;
+		dir.RotateLeft();
 	}
 	//Turn right
 	else if (randomChoice == 0)
 	{
 		rmr.move = TurnRight;
+		dir.RotateRight();
 	}
-	//Move forward
+	//Move forward chosen
 	else
 	{
-		
-		
-		rmr.move = MoveForward;
+
+		Location location = Location(1, 1);
+		if (srs[location.row][location.col].Fog->isPresent())
+		{
+			rmr.move = NoMove;
+			return;
+		}
+
+		if (dir.dRow == Direction::North.dRow && dir.dCol == Direction::North.dCol)
+		{
+			// Handle North direction
+			location.col += Direction::North.dCol;
+			location.row += Direction::North.dRow;
+			
+		}
+		else if (dir.dRow == Direction::East.dRow && dir.dCol == Direction::East.dCol)
+		{
+			// Handle East direction
+			location.col += Direction::East.dCol;
+			location.row += Direction::East.dRow;
+
+		}
+		else if (dir.dRow == Direction::South.dRow && dir.dCol == Direction::South.dCol)
+		{
+			// Handle South direction
+			location.col += Direction::South.dCol;
+			location.row += Direction::South.dRow;
+
+		}
+		else if (dir.dRow == Direction::West.dRow && dir.dCol == Direction::West.dCol)
+		{
+			// Handle West direction
+			location.col += Direction::West.dCol;
+			location.row += Direction::West.dRow;
+			
+		}
+		else
+		{
+			throw runtime_error("Improper direction!");
+		}
+		if (srs[location.row][location.col].Wall->isPresent() ||
+			srs[location.row][location.col].Robot->isPresent() ||
+			srs[location.row][location.col].Rock->isPresent())
+		{
+			rmr.move = NoMove;
+		}
+		else
+		{
+			rmr.move = MoveForward;
+		}
+
 	}
 
 
@@ -134,6 +184,8 @@ RandomAgent::RandomAgent()
 {
 	agentName = "RandomAgent";
 	agentCreator = "";
+	//Robots always start pointing east
+	Direction::East;
 }
 
 void RandomAgent::setRobotColor(Color color)

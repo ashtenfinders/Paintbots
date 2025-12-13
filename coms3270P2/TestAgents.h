@@ -27,6 +27,8 @@ public:
 	void setRobotColor(Color);
 	RobotAgent* clone();
 	RandomAgent();
+private:
+	Direction dir;
 	
 
 };
