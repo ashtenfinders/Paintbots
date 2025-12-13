@@ -313,7 +313,7 @@ bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 
 		currentSquare.Robot = &Square::NotPresentInstance;
 		//Change it's color
-		currentSquare.setSquareColor(rc->getColor());
+		currentSquare.setSquareColor(rc->getPaintColor());
 
 
 		newSquare.setRobot(rc->getColor(), rc->getDirection(), rc->getPaintColor());
