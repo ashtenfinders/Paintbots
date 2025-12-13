@@ -313,7 +313,7 @@ bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 
 		currentSquare.Robot = &Square::NotPresentInstance;
 		//Change it's color
-		currentSquare.setSquareColor(rc->getColor());
+		currentSquare.setSquareColor(rc->getPaintColor());
 
 		
 		newSquare.setRobot(rc->getColor(), rc->getDirection(), rc->getPaintColor());
@@ -323,8 +323,6 @@ bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 		robotLocation.col = newCol;
 		return true;
 
-
-		
 	}
 
 	return true;
@@ -571,6 +569,7 @@ void GameBoard::testPrintBoard()
 			char char1;
 			char char2;
 			char char3;
+			char char4;
 
 			InternalSquare& square = board[i][j];
 
@@ -625,6 +624,7 @@ void GameBoard::testPrintBoard()
 			if (!(square.Robot->isPresent()))
 			{
 				char3 = '-';
+				char4 = '-';
 			}
 			else
 			{
@@ -646,15 +646,42 @@ void GameBoard::testPrintBoard()
 					//Not possible
 					char3 = '-';
 				}
+
+				if (robotContent->getDirection().dRow == Direction::North.dRow && robotContent->getDirection().dCol == Direction::North.dCol)
+				{
+					// North
+					char4 = 'n';
+				}
+				else if (robotContent->getDirection().dRow == Direction::East.dRow && robotContent->getDirection().dCol == Direction::East.dCol)
+				{
+					// East
+					char4 = 'e';
+				}
+				else if (robotContent->getDirection().dRow == Direction::South.dRow && robotContent->getDirection().dCol == Direction::South.dCol)
+				{
+					// South
+					char4 = 's';
+				}
+				else if (robotContent->getDirection().dRow == Direction::West.dRow && robotContent->getDirection().dCol == Direction::West.dCol)
+				{
+					// West
+					char4 = 'w';
+				}
+				else
+				{
+					throw runtime_error("Improper direction given to a robot!");
+				}
+				
 			}
 			
-			cout << char1 << char2 << char3 << " ";
+			cout << char1 << char2 << char3 << char4<< " ";
 
 		}
 		cout << endl;
 
 
 	}
+	cout << endl;
 
 }
 void GameBoard::testPrintSquare(Location location)

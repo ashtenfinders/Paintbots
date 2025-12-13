@@ -54,8 +54,12 @@ void GameLogic::playGame(string redname, string bluename)
 
 	RobotAgentRoster roster = RobotAgentRoster();
 	redRobot = roster[redname]->clone();
-	redRobot->setRobotColor(Red);
 	blueRobot = roster[bluename]->clone();
+	if (redRobot == nullptr || blueRobot == nullptr)
+	{
+		throw runtime_error("Improper type names!");
+	}
+	redRobot->setRobotColor(Red);
 	blueRobot->setRobotColor(Blue);
 	
 	GameBoard& board = GameBoard::getInstance("xyzzy");
@@ -132,9 +136,27 @@ void GameLogic::playGame(string redname, string bluename)
 		bluePrevious = blueMove;
 		redPrevious = redMove;
 		board.inncrementTurn();
+		board.testPrintBoard();
+		turn++;
 	}
 
-	
+	//Winner!
+	int redScore = board.redScore();
+	int blueScore = board.blueScore();
+	cout << "Red score: " << redScore << "\n";
+	cout << "Blue score: " << blueScore << "\n";
+
+	if (redScore > blueScore) {
+		cout << "Red Wins!" << endl;
+	}
+	else if (blueScore > redScore)
+	{
+		cout << "Blue Wins!" << endl;
+	}
+	else
+	{
+		cout << "Tied!" << endl;
+	}
 
 }
 

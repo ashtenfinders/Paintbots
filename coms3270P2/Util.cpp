@@ -52,10 +52,7 @@ Direction Direction::RotateLeft() const
 	{
 		return East;
 	}
-	else
-	{
-		//Return something!
-	}
+	return *this;
 }
 Direction Direction::RotateRight() const
 {
@@ -76,10 +73,7 @@ Direction Direction::RotateRight() const
 	{
 		return West;
 	}
-	else
-	{
-		//Return something!
-	}
+	return *this;
 }
 Direction Direction::Rotate180() const
 {
@@ -100,10 +94,7 @@ Direction Direction::Rotate180() const
 	{
 		return North;
 	}
-	else
-	{
-		//Return something!
-	}
+	return *this;
 }
 
 
