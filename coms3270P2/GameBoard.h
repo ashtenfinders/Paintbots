@@ -40,7 +40,7 @@ public:
 	void setSquareColor(const Location&, Color);
 
 	const RobotContent& getRobotContent(Color);
-
+	const Location& getRobotLocation(Color robotColor) const;
 	int blueScore() const;
 	int redScore() const;
 	int turnNumber() const;

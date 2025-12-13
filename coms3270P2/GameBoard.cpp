@@ -17,6 +17,11 @@ GameBoard& GameBoard::getInstance(string password)
 }
 
 
+const Location& GameBoard::getRobotLocation(Color robotColor) const {
+	if (robotColor == Red) return redRobotLocation;
+	else if (robotColor == Blue) return blueRobotLocation;
+	else throw std::runtime_error("Invalid robot color");
+}
 
 int GameBoard::getRandomNumber(int left, int right)
 {
@@ -302,8 +307,8 @@ bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 
 		//Cannot move to this square
 		if (newSquare.Rock->isPresent() ||
-			newSquare.Wall->isPresent() ||
-			newSquare.Robot->isPresent())
+			newSquare.Wall->isPresent())
+			//newSquare.Robot->isPresent())
 		{
 			return false;
 		}
@@ -321,28 +326,53 @@ bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 
 		
 	}
-	
-
-	if (moveRequest.fire)
-	{
-		//Fire paint
-	}
-
-	if (moveRequest.longRangeScan)
-	{
-		//Perform long range scan
-	}
 
 	return true;
 
-	
-
 }
 
+//Checks for a hit
 bool GameBoard::paintBlobHit(Color robotColor, RobotMoveRequest moveRequest)
 {
-	return false;
+	if (!moveRequest.fire)
+	{
+		return false;
+	}
 
+	Location& firingLoc = (robotColor == Red) ? redRobotLocation : blueRobotLocation;
+	Location& targetLoc = (robotColor == Red) ? blueRobotLocation : redRobotLocation;
+
+	InternalSquare& firingSquare = board[firingLoc.row][firingLoc.col];
+	RobotContent* rc = dynamic_cast<RobotContent*>(firingSquare.Robot);
+
+	int row = firingLoc.row + rc->getDirection().dRow;
+	int col = firingLoc.col + rc->getDirection().dCol;
+
+	while (row >= 0 && row < BOARD_SIZE + 2 && col >= 0 && col < BOARD_SIZE + 2)
+	{
+
+		InternalSquare& square = board[row][col];
+		if (square.Rock->isPresent() || square.Wall->isPresent())
+		{
+			return false;
+		}
+
+		if (row == targetLoc.row && col == targetLoc.col)
+		{
+			RobotContent* targetRC = dynamic_cast<RobotContent*>(square.Robot);
+			if (!targetRC) throw runtime_error("Downcast failure on target robot");
+
+			//targetRC->setRobotPaintColor(rc->getColor());
+			return true;
+		}
+
+
+		// Move forward in direction
+		row += rc->getDirection().dRow;
+		col += rc->getDirection().dCol;
+	}
+	return false;
+	
 }
 
 void GameBoard::setSquareColor(const Location& location, Color color)

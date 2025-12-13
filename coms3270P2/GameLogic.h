@@ -2,6 +2,8 @@
 #include<string>
 #include "Config.h"
 #include "GameBoard.h"
+#include "TestAgents.h"
+#include "RobotAgent.h"
 
 using namespace std;
 class GameLogic
@@ -23,5 +25,8 @@ private:
 	int turn;
 	RobotAgent* redRobot;
 	RobotAgent* blueRobot;
+	Config config;
+	
+
 };
 
