@@ -1,10 +1,13 @@
 #include "RobotAgentRoster.h"
+#include "BeatRandom.h"
 
 
 RobotAgentRoster::RobotAgentRoster()
 {
 	agentsList.push_back(new LazyAgent());
 	agentsList.push_back(new RandomAgent());
+	agentsList.push_back(new BeatRandom());
+	agentsList.push_back(new TrailFollower());
 }
 
 //Note the caller owns the agent object! Just recieving a pointer!
