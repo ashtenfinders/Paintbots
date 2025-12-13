@@ -21,6 +21,7 @@ public:
 private:
 	GameLogic(const GameLogic&) = delete;
 	GameLogic& operator=(const GameLogic&) = delete;
+	void moveFog(GameBoard&);
 	GameLogic();
 	int turn;
 	RobotAgent* redRobot;

@@ -71,7 +71,6 @@ private:
 	AgentSquare shortRangeRed[SHORT_RANGE][SHORT_RANGE];
 
 	AgentSquare longRangeScan[BOARD_SIZE + 2][BOARD_SIZE + 2];
-
 	int turnNumberValue;
 	int getRandomNumber(int, int);
 	vector<int> chooseSquares(int);

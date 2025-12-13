@@ -331,7 +331,7 @@ bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 
 }
 
-//Checks for a hit
+//Checks for a hit and change opponents color it paints
 bool GameBoard::paintBlobHit(Color robotColor, RobotMoveRequest moveRequest)
 {
 	if (!moveRequest.fire)
@@ -362,7 +362,7 @@ bool GameBoard::paintBlobHit(Color robotColor, RobotMoveRequest moveRequest)
 			RobotContent* targetRC = dynamic_cast<RobotContent*>(square.Robot);
 			if (!targetRC) throw runtime_error("Downcast failure on target robot");
 
-			//targetRC->setRobotPaintColor(rc->getColor());
+			targetRC->setRobotPaintColor(rc->getColor());
 			return true;
 		}
 
