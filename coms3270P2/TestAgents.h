@@ -12,7 +12,7 @@ public:
 	void setRobotColor(Color);
 	RobotAgent* clone();
 	LazyAgent();
-private:
+
 
 
 };
@@ -29,25 +29,7 @@ public:
 	RandomAgent();
 private:
 	Direction dir;
-	
-
 };
-class TrailFollower : public RobotAgent {
-public:
-    TrailFollower();
 
-    virtual string getAgentName();
-    virtual string getAgentCreator();
-    virtual void getAgentMove(RobotMoveRequest& rmr, GameBoard::SROW* srs, GameBoard::ROW* lrs);
-    virtual RobotAgent* clone();
-    virtual void setRobotColor(Color color);
 
-private:
-    Direction dir;  // Robot's current direction
-
-    // Helper functions
-    void followTrail(RobotMoveRequest& rmr, GameBoard::SROW* srs);
-    void longRangeStrategy(RobotMoveRequest& rmr, GameBoard::ROW* lrs);
-    bool isObstacle(const AgentSquare& sq);
-};
 

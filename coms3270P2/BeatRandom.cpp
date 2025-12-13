@@ -7,7 +7,7 @@ using namespace std;
 BeatRandom::BeatRandom() {
     agentName = "BeatRandom";
     agentCreator = "AntiRandom";
-    dir = Direction::East;  // Default starting direction
+    dir = Direction::East;  
 }
 
 string BeatRandom::getAgentName() {
@@ -24,25 +24,25 @@ void BeatRandom::setRobotColor(Color color) {
 
 // Main logic
 void BeatRandom::getAgentMove(RobotMoveRequest& rmr, GameBoard::SROW* srs, GameBoard::ROW* lrs) {
-    // Always fire if opponent is in front
+    
     rmr.fire = false;
     rmr.longRangeScan = false;
 
-    // Robot is always at center of short-range scan
+    
     int robotRow = 1;
     int robotCol = 1;
 
-    // If in fog, do nothing
+    
     if (srs[robotRow][robotCol].Fog->isPresent()) {
         rmr.move = NoMove;
         return;
     }
 
-    // Try to paint forward if safe
+    
     int forwardRow = robotRow + dir.dRow;
     int forwardCol = robotCol + dir.dCol;
 
-    // Check bounds
+  
     if (forwardRow < 0 || forwardRow >= 3 || forwardCol < 0 || forwardCol >= 3) {
         rmr.move = TurnRight;
         dir.RotateRight();
@@ -51,18 +51,17 @@ void BeatRandom::getAgentMove(RobotMoveRequest& rmr, GameBoard::SROW* srs, GameB
 
     AgentSquare& forwardSquare = srs[forwardRow][forwardCol];
 
-    // Avoid walls, rocks, robots, fog
     if (forwardSquare.Wall->isPresent() ||
         forwardSquare.Rock->isPresent() ||
         forwardSquare.Robot->isPresent() ||
         forwardSquare.Fog->isPresent())
     {
-        // Simple strategy: turn right if blocked
+        //Right turn when blocked
         rmr.move = TurnRight;
         dir.RotateRight();
     }
     else {
-        // Move forward
+        
         rmr.move = MoveForward;
     }
 }

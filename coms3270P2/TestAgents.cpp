@@ -181,3 +181,6 @@ void RandomAgent::setRobotColor(Color color)
 	robotColor = color;
 }
 
+
+
+
