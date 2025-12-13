@@ -6,11 +6,11 @@ GameBoard.o: GameBoard.h GameBoard.cpp
 	g++ -g -c GameBoard.cpp
 RobotAgentRoster.o: RobotAgentRoster.h RobotAgentRoster.cpp BeatRandom.h
 	g++ -g -c RobotAgentRoster.cpp
-Square.o: Square.cpp Square.o
+Square.o: Square.cpp Square.h
 	g++ -g -c Square.cpp
 Util.o: Util.h Util.cpp
 	g++ -g -c Util.cpp
-TestAgents.o: TestAgent.h TestAgents.cpp
+TestAgents.o: TestAgents.h TestAgents.cpp
 	g++ -g -c TestAgents.cpp
 PaintBot.o: GameLogic.h PaintBot.cpp
 	g++ -g -c PaintBot.cpp
