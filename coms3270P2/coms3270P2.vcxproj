@@ -123,6 +123,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BeatRandom.cpp" />
     <ClCompile Include="Config.cpp" />
     <ClCompile Include="Content.cpp" />
     <ClCompile Include="GameBoard.cpp" />
@@ -135,6 +136,7 @@
     <ClCompile Include="Util.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BeatRandom.h" />
     <ClInclude Include="Config.h" />
     <ClInclude Include="Content.h" />
     <ClInclude Include="GameBoard.h" />

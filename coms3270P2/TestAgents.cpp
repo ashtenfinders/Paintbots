@@ -83,86 +83,74 @@ void RandomAgent::getAgentMove(RobotMoveRequest& rmr, GameBoard::SROW* srs, Game
 	static random_device rd;
 	static mt19937 gen(rd());
 	uniform_int_distribution<int> dist(0, 2);
-	AgentSquare robotSquare = srs[1][1];
-	int randomChoice = dist(gen);
+
+	// Robot is always at center of short-range scan
+	int robotRow = 1;
+	int robotCol = 1;
 
 	rmr.fire = false;
 	rmr.longRangeScan = false;
 
-	//Turn left
+	int randomChoice = dist(gen);
+
+	
+	if (srs[robotRow][robotCol].Fog->isPresent())
+	{
+		rmr.move = NoMove;
+		return;
+	}
+
+	
 	if (randomChoice == 1)
 	{
 		rmr.move = TurnLeft;
 		dir.RotateLeft();
+		return;
 	}
-	//Turn right
+	
 	else if (randomChoice == 0)
 	{
 		rmr.move = TurnRight;
 		dir.RotateRight();
+		return;
 	}
-	//Move forward chosen
+	// Move forward
+	int forwardRow = robotRow + dir.dRow;
+	int forwardCol = robotCol + dir.dCol;
+
+	// Check bounds first
+	if (forwardRow < 0 || forwardRow >= 3 || forwardCol < 0 || forwardCol >= 3)
+	{
+		rmr.move = NoMove;
+		return;
+	}
+
+	AgentSquare& forwardSquare = srs[forwardRow][forwardCol];
+
+	// Ensure all content pointers are valid
+	if (!forwardSquare.Wall || !forwardSquare.Rock || !forwardSquare.Robot || !forwardSquare.Fog)
+	{
+		rmr.move = NoMove;
+		return;
+	}
+
+	// Now check for obstacles or fog
+	if (forwardSquare.Wall->isPresent() ||
+		forwardSquare.Rock->isPresent() ||
+		forwardSquare.Robot->isPresent() ||
+		forwardSquare.Fog->isPresent())
+	{
+		rmr.move = NoMove;
+	}
 	else
 	{
-
-		Location location = Location(1, 1);
-		if (srs[location.row][location.col].Fog->isPresent())
-		{
-			rmr.move = NoMove;
-			return;
-		}
-
-		if (dir.dRow == Direction::North.dRow && dir.dCol == Direction::North.dCol)
-		{
-			// Handle North direction
-			location.col += Direction::North.dCol;
-			location.row += Direction::North.dRow;
-			
-		}
-		else if (dir.dRow == Direction::East.dRow && dir.dCol == Direction::East.dCol)
-		{
-			// Handle East direction
-			location.col += Direction::East.dCol;
-			location.row += Direction::East.dRow;
-
-		}
-		else if (dir.dRow == Direction::South.dRow && dir.dCol == Direction::South.dCol)
-		{
-			// Handle South direction
-			location.col += Direction::South.dCol;
-			location.row += Direction::South.dRow;
-
-		}
-		else if (dir.dRow == Direction::West.dRow && dir.dCol == Direction::West.dCol)
-		{
-			// Handle West direction
-			location.col += Direction::West.dCol;
-			location.row += Direction::West.dRow;
-			
-		}
-		else
-		{
-			throw runtime_error("Improper direction!");
-		}
-		if (srs[location.row][location.col].Wall->isPresent() ||
-			srs[location.row][location.col].Robot->isPresent() ||
-			srs[location.row][location.col].Rock->isPresent())
-		{
-			rmr.move = NoMove;
-		}
-		else
-		{
-			rmr.move = MoveForward;
-		}
-
+		rmr.move = MoveForward;
 	}
 
-
-
-
-
-
+	
 }
+
+
 RobotAgent* RandomAgent::clone()
 {
 	RandomAgent* newAgent = new RandomAgent();
