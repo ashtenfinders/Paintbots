@@ -52,7 +52,7 @@ Direction Direction::RotateLeft() const
 	{
 		return East;
 	}
-	
+	return *this;
 }
 Direction Direction::RotateRight() const
 {
