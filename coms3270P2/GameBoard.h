@@ -52,6 +52,8 @@ public:
 	void testPrintBoard();
 	void testPrintSquare(Location);
 
+	void inncrementTurn();
+
 private:
 	//This removes the ability to create a copy of this class
 	GameBoard(const GameBoard&) = delete;

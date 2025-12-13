@@ -121,6 +121,14 @@ void GameBoard::resetBoard()
 			{
 				//Come back to this!!!!
 				board[i][j].setRobot(colors[colorCount], Direction{0, 1}, colors[colorCount]);
+				if (colors[colorCount] == Red)
+				{
+					redRobotLocation = { i,j };
+				}
+				else
+				{
+					blueRobotLocation = { i, j };
+				}
 				colorCount++;
 			}
 			count++;
@@ -156,7 +164,7 @@ GameBoard::GameBoard() : gen(random_device{}())
 			}
 			else
 			{
-				borderRow = false;
+				borderCol = false;
 			}
 
 			board[i][j] = InternalSquare();
@@ -173,7 +181,6 @@ GameBoard::GameBoard() : gen(random_device{}())
 void GameBoard::resetBoard(Config c)
 {
 	config = c;
-	config = Config();
 	int fogSquares = getRandomNumber(config.getFogLowerBound(), config.getFogUpperBound());
 	int rockSquares = getRandomNumber(config.getRockLowerBound(), config.getRockUpperBound());
 
@@ -221,16 +228,19 @@ void GameBoard::resetBoard(Config c)
 			{
 				//Come back to this!!!!
 				board[i][j].setRobot(colors[colorCount], Direction{ 0, 1 }, colors[colorCount]);
+				if (colors[colorCount] == Red)
+				{
+					redRobotLocation = { i,j };
+				}
+				else
+				{
+					blueRobotLocation = { i, j };
+				}
 				colorCount++;
 			}
 			count++;
 		}
 	}
-
-
-
-
-
 }
 
 Square& GameBoard::getSquareContent(const Location& location)
@@ -248,22 +258,10 @@ Square& GameBoard::getSquareContent(const Location& location)
 //If able to make the move return true!
 bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 {
-	Location& robotLocation = redRobotLocation;
-	
-	
-	if (robotColor == Blue)
-	{
-		robotLocation = blueRobotLocation;
-	}
-	else if (robotColor == Red)
-	{
-		robotLocation = redRobotLocation;
-	}
-	else
-	{
-		return false;
-		//throw runtime_error("Not a color which belongs to a robot!");
-	}
+	Location& robotLocation =
+		(robotColor == Red) ? redRobotLocation :
+		(robotColor == Blue) ? blueRobotLocation :
+		throw runtime_error("Invalid robot color");
 	InternalSquare& currentSquare = board[robotLocation.row][robotLocation.col];
 	//Make sure there is a robot on this square
 	if (!(currentSquare.Robot->isPresent()))
@@ -314,8 +312,10 @@ bool GameBoard::moveRobot(Color robotColor, RobotMoveRequest moveRequest)
 		}
 
 		currentSquare.Robot = &Square::NotPresentInstance;
+		//Change it's color
+		currentSquare.setSquareColor(rc->getColor());
 
-		//Come back to this!!
+		
 		newSquare.setRobot(rc->getColor(), rc->getDirection(), rc->getPaintColor());
 
 		//Set the new location!
@@ -391,7 +391,7 @@ void GameBoard::setSquareColor(const Location& location, Color color)
 
 const RobotContent& GameBoard::getRobotContent(Color robotColor)
 {
-	Location& robotLocation = blueRobotLocation;
+	Location robotLocation = blueRobotLocation;
 	if (robotColor == Red)
 	{
 		robotLocation = redRobotLocation;
@@ -444,6 +444,7 @@ int GameBoard::blueScore() const
 			
 		}
 	}
+	return blueScore;
 
 }
 
@@ -471,6 +472,7 @@ int GameBoard::redScore() const
 
 		}
 	}
+	return redScore;
 }
 //Note need to remember to keep track of this currently am not!
 int GameBoard::turnNumber() const
@@ -485,7 +487,7 @@ int GameBoard::turnNumber() const
 GameBoard::ROW* GameBoard::getLongRangeScan(Color color) 
 {
 	
-	Location& robotLocation = blueRobotLocation;
+	Location robotLocation = blueRobotLocation;
 	if (color == Red)
 	{
 		robotLocation = redRobotLocation;
@@ -514,7 +516,8 @@ GameBoard::ROW* GameBoard::getLongRangeScan(Color color)
 //3x3
 GameBoard::SROW* GameBoard::getShortRangeScan(Color color) 
 {
-	Location& robotLocation = blueRobotLocation;
+	bool robotInFog = false;
+	Location robotLocation = blueRobotLocation;
 	SROW* matrix = shortRangeBlue;
 	if (color == Red)
 	{
@@ -530,7 +533,12 @@ GameBoard::SROW* GameBoard::getShortRangeScan(Color color)
 	{
 		throw runtime_error("No robot with that color.");
 	}
-
+	InternalSquare& robotSquare = board[robotLocation.row][robotLocation.col];
+	//Robot is in fog
+	if (robotSquare.Fog->isPresent())
+	{
+		robotInFog = true;
+	}
 	for (int i = 0; i < SHORT_RANGE; i++)
 	{
 		int row = robotLocation.row - 1 + i;
@@ -539,6 +547,15 @@ GameBoard::SROW* GameBoard::getShortRangeScan(Color color)
 			int col = robotLocation.col - 1 + j;
 			matrix[i][j] = AgentSquare();
 			matrix[i][j].convert(board[row][col]);
+			AgentSquare& scannedSquare = matrix[i][j];
+			//Obscure the agentsquare
+			if (scannedSquare.Fog->isPresent() || robotInFog)
+			{
+				scannedSquare.Rock = &Square::NotPresentInstance;
+				scannedSquare.SquareColor = &Square::NotPresentInstance;
+				scannedSquare.Robot  = &Square::NotPresentInstance;
+				scannedSquare.Wall = &Square::NotPresentInstance;
+			}
 		}
 	}
 	return matrix;
@@ -723,6 +740,11 @@ void GameBoard::testPrintSquare(Location location)
 
 	cout << char1 << char2 << char3 << endl;
 
+}
+
+void GameBoard::inncrementTurn()
+{
+	turnNumberValue++;
 }
 
 

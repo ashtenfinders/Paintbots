@@ -131,6 +131,7 @@ void GameLogic::playGame(string redname, string bluename)
 		//Update the previous for long range scan checking
 		bluePrevious = blueMove;
 		redPrevious = redMove;
+		board.inncrementTurn();
 	}
 
 	
