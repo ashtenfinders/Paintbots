@@ -14,10 +14,10 @@ class GameBoard
 
 	//I can add private members and methods to this class
 public:
-	
+
 	const static int BOARD_SIZE = 15;
 	const static int SHORT_RANGE = 3;
-	
+
 	//Full row
 	typedef AgentSquare ROW[BOARD_SIZE + 2];
 	//Short row
@@ -40,7 +40,7 @@ public:
 	void setSquareColor(const Location&, Color);
 
 	const RobotContent& getRobotContent(Color);
-
+	const Location& getRobotLocation(Color robotColor) const;
 	int blueScore() const;
 	int redScore() const;
 	int turnNumber() const;
@@ -51,6 +51,8 @@ public:
 
 	void testPrintBoard();
 	void testPrintSquare(Location);
+
+	void inncrementTurn();
 
 private:
 	//This removes the ability to create a copy of this class
@@ -71,14 +73,13 @@ private:
 	AgentSquare shortRangeRed[SHORT_RANGE][SHORT_RANGE];
 
 	AgentSquare longRangeScan[BOARD_SIZE + 2][BOARD_SIZE + 2];
-
 	int turnNumberValue;
 	int getRandomNumber(int, int);
 	vector<int> chooseSquares(int);
 	vector<int> chooseSquares(int, vector<int>&);
 
-	
-	
+
+
 
 
 
