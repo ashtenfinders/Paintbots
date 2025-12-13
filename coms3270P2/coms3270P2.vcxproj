@@ -139,6 +139,7 @@
     <ClInclude Include="Util.h" />
   </ItemGroup>
   <ItemGroup>
+    <Text Include="Makefile" />
     <Text Include="test1.txt" />
     <Text Include="validAllParams.txt" />
   </ItemGroup>
